@@ -1,0 +1,42 @@
+# Translation file
+
+#
+# Generic
+#
+
+# Module label 'ModuleWorkinghourmanagementName'
+ModuleWorkinghourmanagementName = Workinghourmanagement
+# Module description 'ModuleWorkinghourmanagementDesc'
+ModuleWorkinghourmanagementDesc = Workinghourmanagement description
+
+#
+# Admin page
+#
+WorkinghourmanagementSetup = Workinghourmanagement setup
+Settings = Settings
+WorkinghourmanagementSetupPage = Workinghourmanagement setup page
+NewSection=New section
+WORKINGHOURMANAGEMENT_MYPARAM1 = My param 1
+WORKINGHOURMANAGEMENT_MYPARAM1Tooltip = My param 1 tooltip
+WORKINGHOURMANAGEMENT_MYPARAM2=My param 2
+WORKINGHOURMANAGEMENT_MYPARAM2Tooltip=My param 2 tooltip
+
+
+#
+# About page
+#
+About = About
+WorkinghourmanagementAbout = About Workinghourmanagement
+WorkinghourmanagementAboutPage = Workinghourmanagement about page
+
+#
+# Sample page
+#
+WorkinghourmanagementArea = Home Workinghourmanagement
+MyPageName = My page name
+
+#
+# Sample widget
+#
+MyWidget = My widget
+MyWidgetDescription = My widget description

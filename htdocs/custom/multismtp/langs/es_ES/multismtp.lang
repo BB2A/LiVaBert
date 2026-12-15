@@ -1,0 +1,54 @@
+#Admin page
+Module402002Desc=Permite a los usuarios configurar una cuenta de correo electrónico
+SMTPDescription=La función SMTP permite enviar correos electrónicos desde las credenciales configuradas por el usuario en vez de utilizar las principales de Dolibarr, de forma que pueda evitar problemas de SPAM o con el servidor de correo electrónico.
+MULTISMTP_SMTP_ENABLED=Activar función SMTP
+MULTISMTP_ALLOW_CHANGESERVER=Permitir a los usuarios configurar un servidor diferente
+IMAPDescription=La función IMAP le permite copiar los correos electrónicos enviados a través de Dolibarr a su servidor, de forma que pueda comprobarlos más tarde.
+MULTISMTP_IMAP_ENABLED=Activar función IMAP
+ForceIMAPConfiguration=Forzar configuración de servidor IMAP
+MULTISMTP_IMAP_CONF_SSL=Usar cifrado SSL
+MULTISMTP_IMAP_NOVALIDATECERT=No validar certificados SSL. Obligatorio si el servidor utiliza certificados autofirmados
+MULTISMTP_IMAP_CONF_AUTH_TYPE=Méthode d'authentification
+MULTISMTP_IMAP_CONF_OAUTH_SERVICE=Service d'authentification OAUTH2
+IMAPNotAvailable=No disponible. Se requiere la extensión IMAP.
+PreParameterAdvice=Como protección contra la fuga de datos en la empresa, por defecto no se permite configurar cuentas de un servidor de correo electrónico diferente al especificado en la configuración general de Email de Dolibarr.
+NotWorking370=Este módulo no funciona correctamente con la versión 3.7.0.
+TriggerNotActive=La constante MAIN_ACTIVATE_UPDATESESSIONTRIGGER debe estar configurada para que el módulo funcione correctamente.
+WarningMailSendMode=Debe configurar "SMTP/SMTPS socket library" en "%s" para empezar a utilizar la función SMTP. %sAcceda desde aquí para cambiarlo%s
+WarningMailDisabled=El envío de correos electrónicos ha sido desactivado. La función SMTP no funcionará. %sAcceda desde aquí para activarlo de nuevo%s
+MULTISMTP_SENT_ONLY_FROM_CARD = Utilizar MultiSMTP sólo para envíos desde formularios de correo electrónico (no para envíos automatizados)
+MultismtpSetup=Configuration du module Multismtp
+
+#Background errors
+SMTPInjectionError=El módulo MultiSMTP no fue capaz de inyectar la configuración de email del usuario.
+IMAPSaveError=Error al guardar el mensaje enviado a su servidor IMAP.
+
+#User page
+IMAPConnectionError=Error al conectar al servidor IMAP
+SMTPConnectionError=Error al conectar al servidor SMTP
+SMTPConfiguration=Configuración SMTP
+IMAPConfiguration=Configuración IMAP
+IMAP_SERVER=Servidor IMAP
+IMAP_PORT=Puerto IMAP
+IMAP_ID=Usuario IMAP
+IMAP_AUTH_TYPE=Método de autenticación
+IMAP_PW=Contraseña IMAP
+IMAP_OAUTH_SERVICE=Servicio de autenticación OAUTH2
+IMAP_FOLDER=Carpeta que almacena los emails enviados
+ErrorRetrievingIMAPFolders=Error al recuperar la lista de bandejas de correo electrónico.
+CheckModuleConfiguration=Compruebe la configuración del módulo.
+ErrorFolderNotExist=No se encuentra la carpeta IMAP seleccionada.
+MultismtpErrorImapOAuth2TokenRejected=El servidor IMAP rechazó el token OAuth2 para %s. Compruebe que el usuario es la dirección del buzón y que el token tiene el scope IMAP (Microsoft: https://outlook.office365.com/IMAP.AccessAsUser.All o https://outlook.office.com/.default), y vuelva a generar el token.
+MultismtpWarningsActivatePhpImap=Le support de l'OAuth2 n'est supporté que par la librairie PHP-IMAP. Activable dans la configuration du module.
+ErrorMultismtpSecretTooLong=El campo «%s» no debe superar los %s caracteres.
+ErrorMultismtpEncryptStoredSecrets=No se pueden cifrar las contraseñas y secretos de las cuentas de correo: %s
+MultismtpSecretField_smtp_pw=Contraseña SMTP
+MultismtpSecretField_smtp_oauth_secret=Secreto OAuth SMTP
+MultismtpSecretField_imap_pw=Contraseña IMAP
+MultismtpSecretField_imap_oauth_secret=Secreto OAuth IMAP
+ErrorMultismtpCannotEncryptSecret=No se puede cifrar la contraseña o el secreto OAuth, por lo que no se ha guardado nada. Póngase en contacto con su administrador.
+WarningMultismtpUnreadableSecrets=No se puede descifrar: %s. La clave de cifrado de esta instancia probablemente ha cambiado (¿copia de seguridad restaurada en otro lugar?). Vuelva a introducir estos valores; mientras tanto, no se pueden enviar ni leer correos con esta cuenta.
+MultismtpErasePassword=Borrar la contraseña guardada
+ErrorMultismtpSecretForbiddenPrefix=El campo «%s» no puede empezar por «%s».
+ErrorMultismtpSecretOnlyStars=«%s»: contraseña prohibida (compuesta solo de '*'). La configuración no se ha guardado.
+ErrorMultismtpUnreadableSecretInUse=No se puede descifrar «%s» de su cuenta de correo (la clave de cifrado de la instancia probablemente ha cambiado): el correo no se envía con esta cuenta. Vuelva a introducirlo en la pestaña Email de su ficha de usuario.

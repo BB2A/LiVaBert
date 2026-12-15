@@ -1,0 +1,327 @@
+# Copyright (C) 2021-2026   Anthony Berton <anthony.berton@bb2a.fr>
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+#
+# Générique
+#
+
+# Module label 'ModuleBB2AName'
+ModuleBB2AName=BB2A
+# Module description 'ModuleBB2ADesc'
+ModuleBB2ADesc=Description de BB2A
+
+#
+# Page d'administration
+#
+BB2ASetup=Configuration du module BB2A
+Settings=Réglages
+BB2ASetupPage=Page de configuration du module BB2A <br> /!\ Il faut réactiver le module pour que toutes les options soient prises en compte.
+BB2ASetupProducts=Options produits / Services
+SettingsProducts=Options produits
+BB2ASetupPropals=Options propositions commercial
+SettingsPropals=Options propositions
+BB2ASetupOrders=Options commandes
+SettingsOrders=Options commandes
+BB2ASetupPDF=Options pour les PDF
+SettingsPDF=Options PDF
+
+
+#
+# Page À propos
+#
+About=À propos
+BB2AAbout=À propos de BB2A
+BB2AAboutPage=Page à propos de BB2A
+BB2ADesc=Intégrateur et Dévelopeur Dolibarr<br> <a href=http://www.bb2a.fr target="_blank">http://www.bb2a.fr</a> - <a href=mailto:contact@bb2a.fr>contact@bb2a.fr</a><br>Documentation dans le dossier doc du module ou sur notre site
+
+#
+# Page Changelog
+#
+BB2AChangelog=Changelog de BB2A
+
+#
+# Page d'exemple
+#
+MyPageName=Nom de ma page
+
+#
+# Box d'exemple
+#
+MyWidget=Mon widget
+MyWidgetDescription=Description de mon widget
+
+#
+# Constantes
+#
+GlobalOptions=Options générale
+BB2A_ADD_ACTION_TURNOVER=Indiquer qu'il sagit d'un renouvellement
+MAIN_NEED_EXPORT_PERMISSION_TO_READ_STATISTICS=Permission d'exporter pour voir les statistiques
+BB2A_PHONE_NUMBER_ONLY=Ubiquement des chiffres dans les numéros de téléphone
+MAIN_ALL_TO_UPPER=Tout en majuscule
+MAIN_FIRST_TO_UPPER=Premiere lettre en majuscule pour les prenom
+MAIN_ALL_TOWN_TO_UPPER=Ville en majuscule
+MAIN_AUTOFILL_TOWNFROMZIP=Remplissage de la table des codes postaux automatique apres saisie
+MAIN_USE_ZIPTOWN_DICTIONNARY=Remplissage automatique ville cp par dictionnaire
+BB2A_NOCSS=Désactiver le css personnalisé
+MAIN_HIDE_POWERED_BY=Masquer propulsé par
+MAIN_CHECKBOX_LEFT_COLUMN=Afficher la colone de selection à gauche dans les tableaux
+MAIN_HTML_TITLE=Affiche le nom du logiciel dans le titre
+BB2A_THIRDPARTY_CENTRALE=Selection centrale sur les tiers
+BB2A_THIRDPARTY_CENTRALE_CHECK_APE=Code APE à controler
+SOCIETE_DISABLE_STATE=Désactive la région sur les tiers
+USER_DISABLE_STATE=Désactive la région sur les utilisateurs
+MAIN_DISABLE_FREE_LINES=Désactiver les lignes libre pour les documents
+MAIN_DEFAULT_PAYMENT_TERM_ID=Conditions de règlement par default
+MAIN_DEFAULT_PAYMENT_TYPE_ID=Règlement par default
+MAIN_HELPCENTER_LINKTOUSE=Définissez le lien URL à utiliser comme page cible pour le lien "J'ai besoin d'aide" sur la page de connexion
+BB2A_DEPOSIT_REG_EXLUDE=Code des réglements pour lesquels il ne faut pas afficher d'acompte (séparé par des virgules)
+BB2A_ORDER_SENTINVOICEDATE=Saisie de la date de facture si module facture n'est pas activer
+MailOptions=Options E-Mail
+
+MAIL_FORCE_DELIVERY_RECEIPT_PROPAL=Demande d'un accusé de réception lors de l'envoi d'un courrier électronique via le module Proposition client
+MAIL_FORCE_DELIVERY_RECEIPT_ORDER=Demande d'un accusé de réception lors de l'envoi d'un courrier électronique via le module Commande
+MAIL_FORCE_DELIVERY_RECEIPT_INVOICE=Demande d'un accusé de réception lors de l'envoi d'un courrier électronique via le module Facture
+MAILING_LIMIT_SENDBYWEB=Nombre de cibles à la taille de paquet définie lors de l'envoi d'e-mails en masse
+
+
+DisplayOptions=Option d'affichage
+MAIN_HIDE_POWERED_BY=Cacher 'Propilse par' dans les interfaces public.
+MAIN_NO_INPUT_PRICE_WITH_TAX=Désactiver la saisie TTC dans les documents.
+
+AdminOptions=Options Administrateur
+BB2A_REF_CLIENT=Référence client
+MAIN_SHOW_TECHNICAL_ID=Afficher les ID technique
+MAIN_OPTIMIZE_SPEED=Optimisation de la vitesse
+MAIN_ALLOW_BACKUP_BY_EMAIL=Activer la tache planifier (cron) pour l'envoie des sauvegardes par mail
+MAIN_FEATURES_LEVEL=Level of features to show
+MAIN_FEATURES_LEVEL_=stable + depreciated
+MAIN_FEATURES_LEVEL_0=stable only (default)
+MAIN_FEATURES_LEVEL_1=stable + experimental
+MAIN_FEATURES_LEVEL_2=stable + experimental + development
+MAIN_ONLY_LOGIN_ALLOWED=Seul le login spécifié est autorisé à se connecter à Dolibarr (mode maintenance)
+BB2A_WARNING_MESG_EVERYBODY=Message d'avertissement visible par tous en dessous du menu haut
+BB2A_MESG_TIRDPARTY_NOMAIL=Message pas de mail sur le tiers à la commande ou la facture
+BB2A_MESG_TIRDPARTY_IDPROF=Message pas d'identifiant profesionnel sur le tiers à la commande ou la facture
+
+
+ThirdPartiesOptions=Options pour les tiers
+THIRDPARTY_SUGGEST_ALSO_ADDRESS_CREATION = Proposer la création d'un contact avec les informations identiques au tiers
+THIRDPARTY_DEFAULT_CREATE_CONTACT = Mettre par default l'option creation d'un contact à la création d'un tiers
+
+
+
+PDFOptions=Options PDF
+MAIN_PDF_DATE_TEXT=Affichage de la date au format text dans les PDF
+BB2A_PDF_OPTION=Ajouter des options pour les pdf
+BB2A_PDF_PROPAL_NO_DETAIL_PRICE=Option détail des prix dans les PDF
+MAIN_PDF_HIDE_SENDER_NAME=Masquer l'expéditeur/le nom de l'entreprise dans le bloc d'adresse
+DOC_SHOW_FIRST_SALES_REP=Afficher le commercial en header (au moins sur le template propal azur et rubis)
+DOC_SHOW_WAREHOUSE=Affichage de l'entrepot
+DOC_SHOW_DELIVRY_ADDRESS=Affichage de l'adresse de livraison
+MAIN_PDF_DONOTREPEAT_HEAD=Ne répétera pas l’entête sur les page suivante
+MAIN_GENERATE_DOCUMENTS_WITHOUT_VAT_COLUMN=Désactive la colonne TVA document
+MAIN_NO_CONCAT_DESCRIPTION=Autoriser à utiliser uniquement la description personnalisée entrée dans les lignes (propale, commande, facture)
+MAIN_PDF_PROPAL_USE_ELECTRONIC_SIGNING=Désactive la signature électronique
+PDF_INCLUDE_ALIAS_IN_THIRDPARTY_NAME=Inclure un nom alternatif / alias dans le nom du PDF
+PRODUIT_PDF_MERGE_PROPAL=Fusionner le PDF du produit avec la proposition
+MAIN_PDF_HIDE_CGV=Désactiver les conditions générale de vente
+MAIN_DOCUMENTS_WITH_PICTURE_WIDTH=Taille image documents
+MAIN_ADD_PDF_BACKGROUND=PDF en filigrane pour les documents
+
+
+ProductsCardOptions=Options fiche produit / service
+PRODUCT_DISABLE_CUSTOM_INFO=Désactive le pays sur les produits
+PRODUCT_DISABLE_LENGTH=Désactiver la longueur dans la fiche produit
+PRODUCT_DISABLE_SIZE=Désactiver la taille dans la fiche produit
+PRODUCT_DISABLE_STATE=Désactive la région sur les produits
+PRODUCT_DISABLE_SURFACE=Désactive champs surface produit
+PRODUCT_DISABLE_VOLUME=Désactive champs volume produit
+
+PropalsOptions=Options propostion commercial
+BB2A_PDF_PROPAL_DETAIL_PRICE=Option destail des prix sur les pdf
+WORKFLOW_PROPAL_NEED_INVOICE_TO_BE_CLASSIFIED_BILLED=Désactiver classer facturé sur les propositions
+BB2A_PROPAL_ADD_ACTIONBTN_SENDPROPALREPAIR=Ajouter un bouton envoyer devis de réparation
+BB2A_MAIL_TEMPLATE_PROPALREPAIR=Identifiant du modéle de mail à utiliser pour l'envoie des devis de réparation
+BB2A_CATEGORY_PROPAL_REPAIR=Catégorie pour les devis de réparation
+PROPAL_SIGNATURE_ON_ALL_PAGES=Signature sur toutes les pages
+PROPAL_SIGNATURE_ON_SPECIFIC_PAGE=Signature sur la page:
+PROPAL_SIGNATURE_XFORIMGSTART=Position X de la signature
+PROPAL_SIGNATURE_YFORIMGSTART=Position Y de la signature
+PROPAL_SIGNATURE_WFORIMG=Largeure de la signature
+
+OrdersOptions=Options commande
+BB2A_ORDER_ADD_ACTIONBTN_DATEDELIVERY=Ajouter un bouton date de livraison
+BB2A_ORDER_DATE_PREPA_DELIVRY=Définir la date de préparation
+BB2A_ORDER_STATUS_PROGRESS=Statut de progression
+BB2A_ORDER_ADD_ACTIONBTN_PROGRESS=Ajouter un bouton progression
+BB2A_ORDER_ADD_ACTIONBTN_SENDORDER=Ajouter un bouton envoie commande
+BB2A_ORDER_ADD_ACTIONBTN_SENDINVOICE=Ajouter un bouton pour facturation
+BB2A_ADD_ACTIONBTN_GOOGLEAGENDA=Bouton google agenda
+WORKFLOW_DISABLE_CLASSIFY_BILLED_FROM_ORDER=Désactiver classer facturé sur les commandes
+BB2A_RECEIPT_DEPOSIT=Ajoute un bouton pour checker l'acompte (Commandes, Propositions)
+BB2A_USER_SEND_ORDER=Adresse E-Mail pour l'envoie des commandes
+BB2A_USER_SEND_INVOICE=Adresse E-Mail pour l'envoie des bons de facturation
+BB2A_MAIL_TEMPLATE_ORDER=Identifiant du modéle de mail à utiliser pour l'envoie des commandes
+BB2A_MAIL_TEMPLATE_INVOICE=Identifiant du modéle de mail à utiliser pour des bons de facturation
+BB2A_ORDER_ADD_ACTION_DELIVERYCONFIRMED=Ajouter l'option pour confirmer date de livraison avec le client
+
+#
+# Cronjobs
+#
+sessionDbCleaning = Session DB clean
+HelpSessionDbClean = Nettoyage des sessions en base de donnée
+
+#
+# Extrafields
+#
+prepare=A préparer
+command=En commande
+preparedPart=Préparé partiel
+prepared=Préparé
+inMetrology=En métrologie
+recoveredPart=Réceptionné partiel
+recovered=Réceptionné
+partDelivered=Livré partiellement
+noLogistics=Sans logistique
+upArrow=Fléche haut
+downArrow=Fléche bas
+detaille=Prix détaillés
+date_prepadelivery=Date de préparation
+dateDeliveryConfirmed=Livraison confirmée avec le client
+dateDeliveryNotConfirmed=Livraison non confirmée avec le client
+status_progress=Progression
+sendorder=Envoyé à commande
+notsendorder=Non envoyé à commande
+sendforinvoice=Envoyé à facturation
+notsendforinvoice=Non envoyé à facturation
+receiptdeposit=Acompte reçu
+notreceiptdeposit=Acompte non reçu
+propalsend=Proposition envoyée
+propalnotsend=Proposition non envoyée
+turnover=Renouvellement
+turnoverno=Non renouvellement
+purchasingCenter=Centrale d'achat
+invoiceDate=Date de facture
+
+#
+# Extrafields module ressource
+#
+vehicleInfo=Information pour un véhicule
+licensePlate=Imatriculation
+make=Marque
+model=Modéle
+pneumaticSize=Taille des pneumatiques
+odometerValue=Kilométrage relevé
+vehicleInspection=Prochain contrôle technique
+driver=Conducteur
+
+
+
+
+#
+# FormConfim
+#
+DatePrepaDelivery=Date de preparation
+ConfirmMassCheckDeposit=Confirmation acompte reçu en masse
+ConfirmMassCheckDepositQuestion=Etes vous sûrs de vouloir valider la récéption d'acompte pour les enregistrements sélectionnés ?
+ConfirmMassUnCheckDeposit=Confirmation absence acompte en masse
+ConfirmMassUnCheckDepositQuestion=Etes vous sûrs de vouloir valider l'absence d'acompte pour les enregistrements sélectionnés ?
+ConfirmProgressUpdate=Changer le statut de progression en ?
+ConfirmInvoiceDate=Renseigner la date de facturation.
+
+#
+# Droits
+#
+ReadOnlyMyOrders=Lire uniquement mes commandes afféctées
+EditOrderDateDelivery=Editer la date de livraison sur les commandes
+EditOrderProgress=Editer la progression des commandes
+EditReceiptDeposit=Chécker la récéption de l'acompte
+
+#
+# Documents PDF
+#
+LabelFrais=Etiquette frais
+DocModelLabelFraisDescription=Etiquette pour les frais
+LabelCR80=Etiquette CR80
+DocModelLabelCR80Description=Modéle d'etiquette format carte bancaire avec option et affichage du logo de la marque présent sur la sous catégorie marque
+LabelAddress=Etiquette adresse
+DocModelLabelAddressDescription=Etiquette addresse autocoalante 58X102 mm
+DocModelPropaleDescription=Modéle personnalisé proposé par le module BB2A
+DocModelLabelAddressDescription=Etiquette adresse
+DocModelLabelOrderDescription=Etiquette commande
+DocModelMandatSepaDescription=Mandat SEPA pour prélévement
+PdfCommercialProposalRepairTitle=DEVIS DE REPARATION
+PdfRepairTitle=Le présent devis est valable sous réserve de l'optention des pièces détachées. Réparations garantie 3 mois.
+Repair=Réparation
+DocModelMandatSepaDescription=Mandat SEPA pour prélèvement (fiche tiers)
+
+#
+# PDF
+#
+TotalVATGM=T.V.A.
+PdfDate=Du
+PdfDateEndPropal=Valable jusqu'au
+PdfAddLiv=Adresse de livraison :
+PdfSaleRep=Suivi par
+PdfWarehouse=Votre Agence
+ProposalNameCustomerSignature=Date nom et qualité du signataire
+
+#
+# Boutons actions
+#
+SendOrder=Envoyer la commande
+SendInvoice=Envoyer pour facturation
+CheckDeposit=Acompte reçu
+UncheckDeposit=Acompte non reçcu
+SendPropalRepair=Envoyer Devis réparation
+
+#
+# Trigger
+#
+DATEDELIVERYInDolibarr=Date de livraison %s modifier
+DATEPREPADELIVERYInDolibarr=Date de préparation %s modifier
+STATUSPROGRESSInDolibarr=Progression %s modifier %s
+DEPOSITInDolibarr=Récéption acompte %s modifier %s
+DATEDELIVERYCONFIRMEDInDolibarr=Installation %s confirmée modifier %s
+
+#
+# Massages
+#
+notvalidate=Document(s) non validé(s) %s
+messSelectCentrale=Séléctionner une centrale pour ce type de commerce.
+NotAddCategory=Catégorie non ajoutée
+
+#
+# Aides
+#
+HelpUnderPropalandOrder=Pour les propositions et les commandes
+HelpSocieteCheckCentrale=Saisir les codes APE pour lequelle la vérification serat faite.
+HelpSocieteCheckCentraleAPE=Séparer les codes APE par des virgules.
+
+#
+# Other
+#
+NotKnown=Non renseigné
+
+#
+# Nouveaux employés
+#
+WelcomeNewEmployees=Nous souhaitons la bienvenue (%s)
+NouveauxEmployesDesc=Liste des employés embauchés dans le mois précédent et le mois actuel
+
+#
+# Menus
+#
+MenuCheckFileSchiever=Vérificateur de fichier Schiever

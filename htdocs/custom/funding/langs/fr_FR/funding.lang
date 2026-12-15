@@ -1,0 +1,476 @@
+# Copyright (C) 2020-2025 		BERTON Anthony 			<anthony.berton@bb2a.fr>
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+#
+# General
+#
+
+# Module label 'ModuleFundingName'
+ModuleFundingName=Financements
+
+# Module description 'ModuleFundingDesc'
+ModuleFundingDesc=Gestion des financements client
+ModuleFundingDescLong=Création d'un financement pour les commandes. Intégration des financements dans les propositions. Rappel fin de financement.
+
+#
+# Administration page
+#
+FundingSetup=Configuration du module Financement
+FundingSetupPage=Page de configuration du module Financement
+
+
+Setup=Param
+
+#
+# About page
+#
+About=À propos
+FundingAbout=À propos de Financement
+FundingAboutPage=Page à propos de Financement
+BB2ADesc = Intégrateur et Développeur Dolibarr<br> <a href=http://www.bb2a.fr target="_blank">http://www.bb2a.fr</a> - <a href=mailto:contact@bb2a.fr>contact@bb2a.fr</a><br>Documentation dans le dossier doc du module ou sur notre site
+
+#
+# Changelog page
+#
+FundingChangelog = Changelog de financement
+
+#
+# Example page
+#
+MyPageName=Nom de ma page
+
+#
+# Others
+#
+Funding=Financement
+funding=Financement
+Fundings=Financements
+fundings=Financements
+PrivateNote=Note interne (privé)
+Coefficient=Coefficient
+Coefficients=Coefficients
+coefficient=Coefficient
+coefficients=Coefficients
+AttachmentsTitleFunding=Financement
+fundingpropal=Proposition financière
+NoFunding=Pas de financement
+Rent=Loyer
+RentEdit=Loyer personnalisé
+duration=Durée
+StudyNumber=Numéro d'étude
+FolderNumber=Numéro de dossier
+RedemptionNumber=Numéro de rachat
+Organization=Organisme
+ThirdPartyInvoice=Tiers facturation
+DateEndCalculated=Date de fin calculée
+DateEnd=Date de fin
+DateEndValidity = Date validité
+Redemption=Rachat
+Retention=Retenue de garantie
+RetentionOfGuarantee=Calcul RG
+RetentionRate=Taux RG
+RetentionMount=Montant RG
+QuestionRetention=Dossier avec RG
+DateDelivery=Date de livraison
+NewFunding=Nouveau financement
+NewCoef=Nouveau coef
+Amount_of=Montant de
+Amount_to=Montant à
+StatusFolder=Statut dossier
+AmountMaint=Montant maintenance
+AmountTotal=Montant total
+Scale=Barème
+TypeFunding=Type de financement
+FundingCard=Fiche financement
+CoefCard=Fiche coefficient
+DocumentsForFunding=Documents pour le financement
+FundingFolder=Dossier de financement
+ConfirmDeleteFunding=Êtes-vous sûr de vouloir supprimer ce financement ?
+RefreshFunding=Actualiser le financement
+ConfirmRefreshFunding=Confirmer l'actualisation des informations?
+Checked=Pointé
+FunCheck=Pointer
+FunUnCheck=Dépointer
+NoFolderFunding=Financement introuvable
+FundingInformation=Informations sur le financement
+FundingDocuments=Documents du financement
+FundingFolderDocuments=Documents du dossier de financement
+Fundoc=Document de financement
+Funfoldoc=Document du dossier
+PDFFundingDescription=Récapitulatif du financement et documents joints.
+
+
+Accepted=Accepté
+Refused=Refusé %s
+CloseAs=Positionner le statut à
+DateAccepted=Date d'acceptation
+DateValidity=Date validité
+DateSignature=Date signature P.V.
+closefinich=Clôturer
+NoFunding=Pas de financement
+Lack=Pièces demandées
+
+#
+# Example box
+#
+FundingBoxValidate=Les derniers financements validés
+FundingBoxValidatePropal=Les dernières propositions financières validées
+FundingBoxUpdate=Les derniers financements mis à jour
+FundingBoxUpdatePropal=Les dernières propositions financières mises à jour
+FundingBoxAccept=Les derniers financements acceptés
+FundingBoxAcceptPropal=Les dernières propositions financières acceptées
+FundingBoxDenied=Les derniers financements refusés
+FundingBoxDeniedPropal=Les dernières propositions financières refusées
+FundingBoxRunning=Les derniers financements actifs
+FundingBoxEnd=Les derniers financements terminés
+
+#
+# Last items in commercial cards
+#
+LastFunding=Les derniers financements
+AllFunding=Tous les financements
+
+#
+# Menu
+#
+ListFunding=Liste des financements
+ListFundingDraft=Brouillon
+ListFundingValidated=Nouveaux
+ListFundingUpdate=Mise à jour
+ListFundingLack=Document manquant
+ListFundingAccept=Accepté
+ListFundingDenied=Refusé
+ListFundingRunning=Actif
+ListFundingEnd=Terminé
+ListFundingExtension=Prolongation
+ListFundingCanceled=Annulé
+ListFundingPropal=Liste propositions de financements
+ListFundingPropalNew=Nouveaux
+ListFundingPropalAccept=Accepté
+ListFundingPropalDenied=Refusé
+ListFundingPropalCanceled=Annulé
+ListFundingCoef=Liste des coefficients
+ListFundingRetention=Liste des retenues de garantie
+
+#
+# Dictionnaires
+#
+Funding_duration=Financement - Durée
+Funding_scale=Financement - Barème
+Funding_type=Financement - Type
+
+#
+# Paramettres
+#
+FUNDING_ID_REGLEMENT=Mode de règlement pour financement
+FUNDING_DEFAULT_DURATION=Valeur par défaut pour la durée de financement
+FUNDING_DEFAULT_SCALE=Barème par défaut
+FUNDING_DEFAULT_REDEMPTION=Valeur par défaut pour le rachat
+FUNDING_DEFAULT_TYPE=Type de financement par défaut
+FUNDING_VALIDITY_MONTH=Nombre de mois validité offre financement
+
+FUNDING_FILTRE_ORGANIZATION=Filtre organisme financement
+FUNDING_DEFAULT_ORGANIZATION=Organisme par défaut
+
+
+FUNDING_MAIL_DEFAULT=Adresse mail d'envoi par défaut
+FUNDING_MAIL_AUTOCOPY_TO=Adresse mail de copie automatique
+FUNDING_MAIL_VALIDATION=Adresse mail notification validation financement
+FUNDING_MAIL_REPORT=Adresse mail d'envoi des rapports
+
+FUNDING_NOCLOSEDFINISHAUTO_EXTENSION=Type de financement mis en extension à la date de fin
+
+FUNDING_LISTE_THIRDPARTY_PROPAL=Afficher les propositions de financement dans tiers
+FUNDING_LISTE_THIRDPARTY_PROPAL_SHORTLIST=Afficher les propositions de financement dans la liste coût du tiers
+
+FUNDING_ENABLED_RENTEDIT=Activer le loyer personnalisé (Uniquement sur les propositions)
+FUNDING_ENABLE_USER_NOTIFICATIONS=Activer les notifications utilisateur (Interne)
+
+#
+# Aides
+#
+Help_studyNumber=Numéro d'étude délivré par l'organisme de financement
+Help_folderNumber=Numéro de dossier délivré par l'organisme de financement
+Help_amount=Montant à financer
+Help_amountMaint=Montant de la maintenance
+Help_amountTotal=Montant total du financement
+Help_duration=Durée du financement
+Help_coef=Coefficient de calcul
+Help_redemption_number=Numéro de dossier racheté
+Help_retention=RG (Retenue de garantie)
+Help_retention_rate=Pourcentage de retenue de garantie
+Help_retention_mount=Valeur de la retenue de garantie
+Help_amountRent=Montant des loyers
+Help_amountRentEdit=Uniquement pour les propositions commerciales. Il est arrondi à l'euro supérieur.
+Help_dateDelivery=Date de livraison du matériel
+Help_dateSignature=Date de signature du procès-verbal de livraison
+Help_dateEndCalculated=Date de fin calculé (Si calcul automatique fait à partir de la date de livraison)
+Help_dateEnd=Date de fin du financement (Si calcul automatique fait à partir de la date de signature)
+Help_scale=Barème de financement
+Help_linkToOrganization=Organisme de financement
+Help_linkToThirdParty=Tiers concerné par le financement
+Help_linkToThirdPartyInvoice=Tiers payeur défini sur la commande ou la proposition
+Help_documentRequired=Document requis
+Help_documentNotRequired=Document non requis
+
+#
+# Info admin
+#
+OrderExistForPropal=Une commande existe pour cette proposition financière.
+OrdersExistForPropal=Plusieurs commandes à associer à cette proposition.
+LinkFundingOrder=Aller sur le financement de la commande
+OrderRegIsNotFunding=Le mode de règlement sur la commande n'est pas défini sur financement.
+
+#
+# Droits
+#
+RightReadFunding=Lire
+RightCreateUpdateFunding=Créer / modifier
+RightDeleteFunding=Supprimer
+RightManageFunding=Gérer les financements
+RightListsFunding=Liste des financements
+RightReadCoefficient=Lire les coefficients
+RightCreateUpdateCoefficient=Créer / modifier les coefficients
+RightDeleteCoefficient=Supprimer les coefficients
+RightReadRetention=Lire les retenues de garantie
+RightCreateUpdateRetention=Créer / modifier les retenues de garantie
+RightDeleteRetention=Supprimer les retenues de garantie
+
+#
+# Events messages
+#
+commnok=Commercial introuvable
+coefnok=Coefficient introuvable
+novalidreg=Financement non validé, changer le mode de règlement
+documentnotvalidated=Document non validé
+CantBeValidated=Financement non validé
+paramnok=Paramètres manquants
+checknok=Tous les paramètres ne sont pas réunis
+creatrefnok=Création ref impossible
+amountRentEdit<amountRent=Loyer personnalisé modifié, car inférieur ou égal au montant calculé
+amountRentEdit>amountRent=Loyer personnalisé supérieur au montant calculé
+nodoc=Document non trouvé
+socinvoicenok=Société de facturation non trouvée
+supppropalnok=Un financement existe, suppression impossible
+updateok=Mise à jour du financement
+updatenok=Mise à jour du financement impossible
+orderreopennok=Réouverture impossible financement en cours
+clonfudpropal=Financement copié depuis la proposition
+deletnok=Suppression impossible
+fundingaccepted=Financement accepté %s
+fundingnotaccepted=Financement non accepté %s
+fundingcheked=Financement pointé %s
+fundingnotcheked=Financement non pointé %s
+fundinguncheked=Financement dépointé %s
+fundingnotuncheked=Financement non dépointé %s
+fundingnotdatedelivery=Date de livraison manquante
+fundingnotdatesign=Date de signature manquante
+statusfundingnok=Financement changement du statut impossible
+fundingdraft=Financement mis en brouillon
+fundingvalidated=Financement mis en nouveau
+fundingcancel=Financement annulé
+
+hasBeenSendOrg=Financements envoyés aux organismes %s
+CantBeSendOrg=Financements non envoyés aux organismes %s
+
+hasBeenLack=Financements pièces manquantes %s
+CantBeLack=Financements sans pièces manquantes %s
+ErrorIsNotValidateOrAccepted=Financements non validés ou déjà acceptés
+
+hasBeenRun=Financements actifs %s
+CantBeRun=Financements non actifs %s
+ErrorIsNotAccept=Financements non acceptés %s
+
+hasBeenExtension=Financements prolongés %s
+CantBeExtension=Financements non prolongés %s
+ErrorIsNoRunningNoOrder=Financements non actifs
+
+FileAdded=Fichier ajouté
+ErrorFailToAddedFile=Erreur lors de l'ajout du fichier
+FilesChecked=Fichier demandé
+FilesUnChecked=Fichier retiré de la demande
+ErrorFailToFilesChecked=Erreur lors de l'ajout de la demande de fichier
+ErrorFailToFilesUnChecked=Erreur lors du retrait du fichier demandé
+
+ErrorMontMaintInFund=Montant de maintenance dans le financement à ajouter dans la commande
+SendFunding=Envoyer le financement
+
+ErrorFileNotRename=Impossible de renommer le fichier
+
+NoFileSearch=Pas de fichier trouvé
+FileAdding=Fichier trouvé et ajouté
+
+NoDurationValue=Pas de durée de validité renseigné
+
+#
+# Status
+#
+FundingStatusDraft=Financement brouillon
+FundingStatusValidated=Nouveau financement
+FundingStatusUpdate=Financement mis à jour
+FundingStatusLack=Financement envoyé à l'organisme
+FundingStatusAccept=Financement accepté
+FundingStatusDenied=Financement refusé
+FundingStatusRunning=Financement actif
+FundingStatusEnd=Financement terminé
+FundingStatusDisabled=Financement annulé
+FundingStatusDraftShort=Brouillon
+FundingStatusValidatedShort=Nouveau
+FundingStatusUpdateShort=Mise à jour
+FundingStatusLackShort=Envoyer
+FundingStatusAcceptShort=Accepté
+FundingStatusDeniedShort=Refusé
+FundingStatusRunningShort=Actif
+FundingStatusEndShort=Terminé
+FundingStatusDisabledShort=Annulé
+
+#
+# Status folder
+#
+FundingStatusFolderSendOrg=Etude en cours
+FundingStatusFolderSendOrgShort=Etude en cours
+FundingStatusFolderLack=Pièces à fournir pour étude
+FundingStatusFolderLackShort=Pièces pour étude
+FundingStatusFolderLackOk=Pièces ok
+FundingStatusFolderLackOkShort=Pièce ok
+FundingStatusFolderAcceptRetention=Dossier avec RG
+FundingStatusFolderAcceptRetentionShort=Dossier avec RG
+FundingStatusFolderExtension=Prolongation du financement
+FundingStatusFolderExtensionShort=Prolongation en cours
+
+
+FundingStatusFolderRedeemed=Financement racheté
+FundingStatusFolderRedeemedShort=Racheté
+FundingStatusFolderDenounced=Dénonciation au terme
+FundingStatusFolderDenouncedShort=Dénoncé
+FundingStatusFolderClosedLessor=Financement clôturé par le bailleur
+FundingStatusFolderClosedLessorShort=Clôturé bailleur
+FundingStatusFolderClosedTransfer=Financement transféré sur un autre tiers
+FundingStatusFolderClosedTransferShort=Transféré
+
+#
+# Documents
+#
+fundoc1=RIB
+fundoc2=Kbis
+fundoc3=Bilan
+fundoc4=Pièce d'identité
+fundoc5=Acte notarié
+fundoc6=Assurance
+funfoldoc1=Acceptation
+funfoldoc2=Dossier
+funfoldoc3=Dossier signé
+funfoldoc4=Facture
+funfoldoc5=Demande de rachat
+funfoldoc6=Rachat signé
+funfoldoc7=Échéancier
+
+#
+# Trigger
+#
+CREATEInDolibarr=Financement %s créé
+VALIDATEInDolibarr=Financement %s validé
+SENTBYMAILInDolibarr=Financement envoyé par mail
+UPDATEInDolibarr=Financement %s mis à jour
+ACCEPTInDolibarr=Financement %s accepté
+DENIEDInDolibarr=Financement %s Refusé
+RUNNINGInDolibarr=Financement %s En cours
+ENDInDolibarr=Financement %s Fini
+CANCELInDolibarr=Financement %s Annulé
+REOPENInDolibarr=Financement %s Rouvert
+UNVALIDATEInDolibarr=Financement %s Retour en brouillon
+SENDORGInDolibarr=Financement %s Envoyé à l'organisme
+LACKInDolibarr=Financement %s Manque des documents
+LACKOKInDolibarr=Financement %s documents rajoutés
+EXTENSIONInDolibarr=Financement %s Prolongation
+COEFFICIENTDISABLEInDolibarr=Coefficient %s désactivé
+COEFFICIENTENABLEnDolibarr=Coefficient %s activé
+
+
+#
+# Boutons actions
+#
+UpdateForce=Mise à jour des taux
+Clean=Nettoyer
+BtnSendOrg=Envoyé à l'organisme
+BtnRunning=Actif
+BtnExtension=Prolongation
+BtnLack=Pièces manquantes
+searchdocinotherfunding=Récupérer les documents
+
+#
+# Mass actions
+#
+ConfirmMassSendOrg=Financements envoyés aux organismes
+ConfirmMassSendOrgQuestion=Voulez-vous mettre les financements en envoyés
+ConfirmMassLack=Passer les financements en pièces manquantes
+ConfirmMassLackQuestion=Voulez-vous mettre les financements en pièces manquantes?
+ConfirmMassAccepted=Passer les financements en acceptés
+ConfirmMassAcceptedQuestion=Voulez-vous mettre les financements en acceptés?
+ConfirmMassRefused=Passer les financements en refusé
+ConfirmMassRefusedQuestion=Voulez-vous mettre les financements en refusé?
+ConfirmMassRunning=Passer les financements en actifs
+ConfirmMassRunningQuestion=Voulez-vous mettre les financements en actifs?
+ConfirmMassExtension=Passer les financements en extension
+ConfirmMassExtensionQuestion=Voulez-vous mettre les financements en extension?
+
+
+#
+# Cron
+#
+CronFundingEnd = Financement terminé
+CommentCronFundingEnd = Met à jour le statut des financements actifs, qui ne sont pas en prolongation et dont la date de fin est dépassée.
+OutputCronFundingEnd = Financement mis à jour automatiquement :
+OutputNoSetStatusCronFundingEnd = Des mises à jour de statut n'ont pas été effectuées.
+
+CronFundingSoonFinished = Financement bientôt terminé
+CommentCronFundingSoonFinished = Envoie des notifications aux commerciaux pour leur indiquer la fin des financements. Param: $duration -> en mois par défaut 6 mois si vide (Prend les financements qui se terminent dans les 6 prochains mois)
+OutputCronFundingSoonFinished = Financement bientôt à terme
+OutputCronFundingsSoonFinished = Financements bientôt à terme
+OutputCronFundingsSoonFinishedAll = Total des financements bientôt à terme
+NotFundingSoonFinished=Pas de financement bientôt à terme
+
+FundingMessageMailIntroText = Bonjour %s,
+FundingMessageMailMessageText = Voici vos financements qui arrivent bientôt à terme.
+
+
+
+#
+# Notifications
+#
+Notify_FUNDING_VALIDATE=Financement validé
+Notify_FUNDING_SENTBYMAIL=Financement envoyé par mail
+Notify_FUNDING_VALIDATED=Financement validé
+Notify_FUNDING_DRAFT=Financement mis en brouillon
+Notify_FUNDING_CANCELED=Financement annulé
+Notify_FUNDING_ACCEPTED=Financement accepté
+Notify_FUNDING_DENIED=Financement refusé
+Notify_FUNDING_RUNNING=Financement actif
+Notify_FUNDING_END=Financement terminé
+Notify_FUNDING_SENDORG=Financement envoyé à l'organisme
+Notify_FUNDING_STATUSFOLDER_CHANGED=Statut dossier financement modifié
+Notify_FUNDING_LACK=Financement avec pièces manquantes
+Notify_FUNDING_LACKOK=Financement pièces ok
+Notify_FUNDING_EXTENSION=Financement prolongé
+Notify_FUNDING_FUNFOLLDOC2_ADDED=Dossier de financement ajouté
+FundingNotification=Notification de financement
+FundingNotificationIntro=Un financement a été mis à jour.
+FundingRef=Référence financement
+ThirdParty=Tiers
+ActionPerformed=Action effectuée
+FundingNotificationSentTo=Notifications envoyées à : %s
+ViewFunding=Voir le financement
+ViewOrder=Voir la commande
+EmailSentBy=Email envoyé par

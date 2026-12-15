@@ -1,0 +1,21 @@
+# Désactive l'indexation des fichiers et dossiers.
+Options All -Indexes
+IndexIgnore *
+Require all granted
+
+# Security https
+RewriteEngine on
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Redirection vers la page de maintenance
+RewriteCond %{REQUEST_URI} !/custom/bb2a/maintenance.html$
+# BB2A
+RewriteCond %{REMOTE_ADDR} !^82\.64\.114\.216
+# GM Orleans
+RewriteCond %{REMOTE_ADDR} !^82\.96\.138\.29
+# GM Bourges
+RewriteCond %{REMOTE_ADDR} !^80\.11\.90\.16
+# GM Matieu Lemaigre
+RewriteCond %{REMOTE_ADDR} !^82\.64\.192\.122
+RewriteRule $ /custom/bb2a/maintenance/maintenance.html [R=302,L]

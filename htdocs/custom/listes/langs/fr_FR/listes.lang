@@ -1,0 +1,255 @@
+# Copyright (C) 2019 SuperAdmin
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program.  If not, see .
+
+#
+# Générique
+#
+
+# Module label 'ModuleListesName'
+ModuleListesName=Listes
+# Module description 'ModuleListesDesc'
+ModuleListesDesc=Description de Listes
+
+ModuleListName=Liste
+spareparts=Pièces détachées
+Spareparts=Pièces détachées
+sparepart=Pièce détachée
+Sparepart=Pièce détachée
+AllSpareparts=Toutes
+
+#
+# Page d'administration
+#
+ListesSetup=Configuration du module Listes
+Settings=Réglages
+ListesSetupPage=Page de configuration du module Listes
+
+#
+#Paramettres
+#
+LISTS_IDENTIFIERS_ENABLE=Activer la liste d'identifiants sur tiers
+LISTS_DEFAULT_IDENTIFIERS_TYPE=Type didentifiant par default
+LISTS_DEFAULT_IDENTIFIERS_TYPE_MAT=Type de materiel par default
+LISTS_IDENTIFIERS_STANDARD_MASK=Masque standard pour identifiants
+LISTS_IDENTIFIERS_ADVANCED_MASK=Masque avancé pour identifiants
+LISTS_DOMICILIATIONS_ENABLE=Activer la liste de domiciliations sur tiers
+LISTS_DEFAULT_DOMICILIATIONS_TYPE=Type de domiciliation par default
+LISTS_DEFAULT_DOMICILIATIONS_BANQUE=Type de tier pour filtre liste banque
+LISTS_DEFAULT_NUMBER_LOGIC=Numéro logique par default
+LISTS_DOMICILIATIONS_STANDARD_MASK=Masque standard pour domiciliations
+LISTS_DOMICILIATIONS_ADVANCED_MASK=Masque avancé pour domiciliations
+LISTS_SOFTWARES_ENABLE=Activer la liste de logiciel sur tiers
+LISTS_DEFAULT_SOFTWARES_TYPE=Type de logiciel par default
+LISTS_SOFTWARES_STANDARD_MASK=Masque standard pour logiciels
+LISTS_SOFTWARES_ADVANCED_MASK=Masque avancé pour logiciels
+LISTS_SPAREPARTS_ENABLE=Activer la liste des pièces détachées
+LISTS_SPAREPARTS_MAIL=Mail pour les envoies automatique des pièces détachées
+LISTS_SPAREPARTS_MAIL_WAREHOUSE=Mail pour l'entrepot de %s
+LISTS_SPAREPARTS_EMERGENCY_LINE_COLOR=Couleur des lignes urgente dans les listes
+LISTS_SPAREPARTS_STANDARD_MASK=Masque standard pour pièces détachées
+LISTS_SPAREPARTS_ADVANCED_MASK=Masque avancé pour pièces détachées
+
+
+#
+# Page À propos
+#
+About=À propos
+ListesAbout=À propos de Listes
+ListesAboutPage=Page à propos de Listes
+BB2ADesc=Intégrateur et Dévelopeur Dolibarr<br> <a href=http://www.bb2a.fr target="_blank">http://www.bb2a.fr</a> - <a href=mailto:contact@bb2a.fr>contact@bb2a.fr</a><br>Documentation dans le dossier doc du module ou sur notre site
+
+#
+# Page Changelog
+#
+ListesChangelog=Changelog de listes
+
+#
+#Dictionnaires
+#
+list_domiciliation=Listes - Domiciliations
+list_logiciel=Listes - Logiciels
+list_identifiant=Listes - Identifiants
+list_materiel=Listes - Matériels
+
+Doublon=Doublon interdis
+Mat_oblig=Matériel Obligatoire
+Identifiant_nospace=Identifiant sans espace
+Default_password=Mot de passe par default
+Default_port=Port par default
+
+#
+# Menu
+#
+MenuListIdentifier=Identifiant
+MenuListDomiciliation=Domiciliation
+MenuListSoftware=Logiciel
+MenuListSpareparts=Pièce détachée
+
+#
+# Titels
+#
+
+ListesArea=Module listes
+ListIdentifier=Identifiant
+ListIdentifierNew=Nouveau identifiant
+ListIdentifiersList=Listes des identifiants
+ListDomiciliationNew=Nouvelle domiciliation
+ListDomiciliation=Domiciliation
+ListDomiciliationsList=Listes des domiciliations
+ListSoftware=Logiciel
+ListSoftwareNew=Nouveau logiciel
+ListSoftwaresList=Liste des logiciels
+ListSparepart=Pièce détachée
+ListSparepartNew==Nouvelle demande de pièce détachée
+ListSparepartsList=Liste des pièces détachées
+
+RefSupp=Réf. Fournisseur
+
+#
+# Box d'exemple
+#
+MyWidget=Mon widget
+MyWidgetDescription=Description de mon widget
+
+ConfirmDeleteObject=Confirmer la suppression ?
+ConfirmCloneIdentifiants=Confirmer le clone ?
+
+#
+# Others
+#
+ConfirmCloneDomiciliations=Cloner la domiciliation?
+
+QtyDelivry=Qté livrée
+QtyTotal=Qté total
+Emergency=Urgent
+RelatedProduct=Appareil associé
+
+#
+# Buttun action
+#
+ShowPassWord=Afficher les mots de passe
+SetCryptPassWord=Crypter les mots de passe
+
+#
+# Events messages
+#
+nbupdate=Nombre d'enregistrement mis à jour : 
+nbnoubdate=Nombre d'enregistrement non mis à jour : 
+Errorsparepartproductorlabel=pièce détachée ou libellé obligatoire
+
+#
+# Droits
+#
+RightReadList=Lire
+RightCreateUpdateList=Créer / modifier
+RightDeleteList=Supprimer
+RightReadListIdentifiants=Lire les identifiants
+RightCreateUpdateListIdentifiants=Créer / modifier les identifiants
+RightDeleteListIdentifiants=Supprimer les identifiants
+RightReadListDomiciliations=Lire les domiciliations
+RightCreateUpdateListDomiciliations=Créer / modifier les domiciliations
+RightDeleteListDomiciliations=Supprimer les domiciliations
+RightReadListSoftwares=Lire les logiciels
+RightCreateUpdateListSoftwares=Créer / modifier les logiciels
+RightDeleteListSoftwares=Supprimer les logiciels
+RightReadListSpartparts=Lire les piéces détachées
+RightReadAllListSpartparts=Lire toutes les pièces détachées
+RightReadClosedListSpartparts=Lire les pièces détachées clôturées
+RightCreateUpdateListSpartparts=Créer / modifier les piéces détachées
+RightDeleteListSpartparts=Supprimer les piéces détachées
+RightSendListSpartparts=Envoyer par mail la piéce détachée
+
+#
+# Trigger
+#
+IDENTIFIANTSCREATEInDolibarr=Identifiant %s Creer
+IDENTIFIANTSVALIDATEInDolibarr=Identifiant %s validé
+IDENTIFIANTSSENTBYMAILInDolibarr=Identifiant %s envoyé par mail
+IDENTIFIANTSUPDATEInDolibarr=Identifiant %s mis à jour
+DOMICILIATIONSCREATEInDolibarr=Domiciliation %s Creer
+DOMICILIATIONSVALIDATEInDolibarr=Domiciliation %s validé
+DOMICILIATIONSSENTBYMAILInDolibarr=Domiciliation %s envoyé par mail
+DOMICILIATIONSUPDATEInDolibarr=Domiciliation %s mis à jour
+LOGICIELSCREATEInDolibarr=Logiciel %s Creer
+LOGICIELSVALIDATEInDolibarr=Logiciel %s validé
+LOGICIELSSENTBYMAILInDolibarr=Logiciel %s envoyé par mail
+LOGICIELSUPDATEInDolibarr=Logiciel %s mis à jour
+SPAREPARTSCREATEInDolibarr=Pièce détachée %s Creer
+SPAREPARTSVALIDATEInDolibarr=Pièce détachée %s validé
+SPAREPARTSSENTBYMAILInDolibarr=Pièce détachée %s envoyé par mail
+SPAREPARTSUPDATEInDolibarr=Pièce détachée %s mis à jour
+
+#
+# Status
+#
+InOrder=En commande
+Aviable=Disponible
+UnAviable=Indisponible
+Shipping=Expédier
+
+#
+# Help
+#
+HelpLinkDitionarie={ID} Remplacer par l'id de l'objet. <br/>  {IDENTIFIANT} Remplacer par l'identifiant de l'objet. <br/> {PASSWORD} Remplacer par le mot de passe de l'objet. <br/> {PORT} Remplacer par le port de l'objet.
+HelpProduct=Produit correspondant
+HelpWarehouse=Entrepot associé
+HelpRefSupp=Référence de la piéce chez le fournisseur
+HelpThirdParty=Tiers concerné
+HelpEmergency=Besoin de la piéce en urgence!
+HelpRelatedProduct=Appareil sur lequel la pièce doit être changé.
+HelpRelatedProductAssetNumber=Numéro de série de l'appareil associé.
+HelpSparepartsMails=Si plusieurs déstinataire les séparer par une virgule.
+
+#
+# Cron
+#
+CronSendSpareparts=Pieces d'etachees
+CommentCronSendSpareparts=Envoie des notifications pour les pièces détachées en paramettres les destinataires et id de l'entrepot
+OutputCronSendSparepart=Demande de piece detachee
+OutputCronSendSpareparts=Demande de pieces détachees
+NotSpareparts=Pas de pièce detachée demandée
+OutputCronSendSparepartMessWarehouse=Bonjour, <br/> <br/> Liste des pièces détachées pour votre agence.<br/><br/><b>/!\ Ce mail est envoyé automatiquement.</b> <br/> <br/> 
+OutputCronSendSparepartMessTotal=Bonjour, <br/> <br/> Liste des pièces détachées pour l'ensemble des agences.<br/> Si l'agence n'apparaît pas, il n'y a aucune pièce détachée en commande.<br/><br/><b>/!\ Ce mail est envoyé automatiquement.</b> <br/> <br/> 
+## PWA public pages ##
+PwaMenuListesIdentifiants=Identifiants
+PwaMenuListesDomiciliations=Domiciliations
+PwaMenuListesLogiciels=Logiciels
+PwaMenuListesSpareparts=Pièces détachées
+PwaListesCount=Éléments
+PwaListesSearchPlaceholder=Rechercher...
+PwaListesCreated=Élément créé avec succès
+PwaListesSubmit=Ajouter
+PwaListesErrorPermission=Vous n'avez pas la permission d'ajouter un élément
+PwaListesErrorCreate=Erreur lors de la création de l'élément
+PwaListesIdentifiantsTitle=Identifiants
+PwaListesIdentifiantsSubtitle=Identifiants et accès
+PwaListesIdentifiantsEmpty=Aucun identifiant
+PwaListesIdentifiantsAdd=Ajouter un identifiant
+PwaListesIdentifiantsAddTitle=Nouvel identifiant
+PwaListesDomiciliationsTitle=Domiciliations
+PwaListesDomiciliationsSubtitle=Domiciliations bancaires
+PwaListesDomiciliationsEmpty=Aucune domiciliation
+PwaListesDomiciliationsAdd=Ajouter une domiciliation
+PwaListesDomiciliationsAddTitle=Nouvelle domiciliation
+PwaListesLogicielsTitle=Logiciels
+PwaListesLogicielsSubtitle=Logiciels installés
+PwaListesLogicielsEmpty=Aucun logiciel
+PwaListesLogicielsAdd=Ajouter un logiciel
+PwaListesLogicielsAddTitle=Nouveau logiciel
+PwaListesSparepartsTitle=Pièces détachées
+PwaListesSparepartsSubtitle=Pièces en stock / commande
+PwaListesSparepartsEmpty=Aucune pièce détachée
+PwaListesSparepartsAdd=Ajouter une pièce
+PwaListesSparepartsAddTitle=Nouvelle pièce détachée

@@ -1,0 +1,11 @@
+# Désactive l'indexation des fichiers et dossiers.
+Options All -Indexes
+IndexIgnore *
+Require all granted
+
+# Security https
+
+RewriteEngine On
+
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]

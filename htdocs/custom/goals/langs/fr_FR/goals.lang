@@ -1,0 +1,111 @@
+# Copyright (C) 2023 Anthony BERTON <a.berton@gest-mag.com>
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+#
+# Generic
+#
+
+# Module label 'ModuleGoalsName'
+ModuleGoalsName = Objectifs
+
+# Module description 'ModuleGoalsDesc'
+ModuleGoalsDesc = Module pour définir des objectifs
+
+#
+# Admin page
+#
+GoalsSetup = Configuration du module Objectifs
+Settings = Configurations
+GoalsSetupPage = Page de configuration du module Objectifs
+GOALS_MYPARAM1 = My param 1
+GOALS_MYPARAM1Tooltip = My param 1 tooltip
+GOALS_MYPARAM2=My param 2
+GOALS_MYPARAM2Tooltip=My param 2 tooltip
+
+
+#
+# About page
+#
+About = À propos
+GoalsAbout = À propos de Objectifs
+GoalsAboutPage = Page à propos de Objectifs
+BB2ADesc = Intégrateur et Dévelopeur Dolibarr<br> <a href=http://www.bb2a.fr target="_blank">http://www.bb2a.fr</a> - <a href=mailto:contact@bb2a.fr>contact@bb2a.fr</a><br>Documentation dans le dossier doc du module ou sur notre site
+
+#
+# Page À changelog
+#
+GoalsChangelog = Changelog de Objectifs
+
+#
+# Sample page
+#
+GoalsArea = Home Objectifs
+ActionsOnGoals = Événements de l'objectif
+Goals = Objectifs
+goals = Objectifs
+Goal = Objectif
+goal = Objectif
+
+
+#
+# Sample widget
+#
+MyWidget = My widget
+MyWidgetDescription = My widget description
+
+#
+# Extrafields
+#
+goalsProductExcludeGoals = Exlure du calcul des objectifs
+goalsProductExcludeComm = Exlure du calcul des commissions
+
+#
+# Fields
+#
+AmountProducts = Montant pour les produits
+AmountServices = Montant pour les services
+AmountProductsGoal = Montant pour l'objectif produits
+AmountServicesGoal = Montant pour l'objectif services
+AmountProductsComm = Montant pour les produits
+AmountServicesComm = Montant pour les produits
+
+#
+# Other
+#
+
+DeleteGoals = Supprimer objectif
+period1=Année
+period2=Semestre
+period3=Trimeste
+period4=Mensuel
+period5=Semaine
+period6=Journalier
+
+#
+# Droits
+#
+RightReadGoals = Lire ses objectifs
+RightCreateUpdateGoals = Créer / modifier objectifs
+RightDeleteGoals = Supprimer objectifs
+CloseGoals= Cloturer objectifs
+RightManageGoals = Manager les objectifs
+
+#
+# Trigger
+#
+CREATEInDolibarr=Objectif %s Creer
+VALIDATEInDolibarr=Objectif %s validé
+SENTBYMAILInDolibarr=Objectif envoyé par mail
+UPDATEInDolibarr=Objectif %s mis à jour

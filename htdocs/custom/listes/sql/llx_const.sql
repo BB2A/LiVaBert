@@ -1,0 +1,9 @@
+INSERT INTO `llx_const` (`rowid`, `name`, `entity`, `value`, `type`, `visible`, `note`, `tms`) VALUES (NULL, 'LISTS_DOMICILIATIONS_ENABLE', '1', '0', 'chaine', '1', 'Activation de la liste des domiciliations sur tiers.', CURRENT_TIMESTAMP);
+INSERT INTO `llx_const` (`rowid`, `name`, `entity`, `value`, `type`, `visible`, `note`, `tms`) VALUES (NULL, 'LISTS_IDENTIFIERS_ENABLE', '1', '0', 'chaine', '1', 'Activation de la liste d\'identifiants sur tiers.', CURRENT_TIMESTAMP);
+INSERT INTO `llx_const` (`rowid`, `name`, `entity`, `value`, `type`, `visible`, `note`, `tms`) VALUES (NULL, 'LISTS_SOFTWARES_ENABLE', '1', '0', 'chaine', '1', 'Activation de la liste des logiciels sur tiers.', CURRENT_TIMESTAMP);
+
+INSERT INTO `llx_const` (`rowid`, `name`, `entity`, `value`, `type`, `visible`, `note`, `tms`) VALUES (NULL, 'LISTS_DEFAULT_DOMICILIATIONS_TYPE', '1', 'AUCUN', 'chaine', '1', ' Défini le type par default à la création d\'une domiciliation. Saisir le code en paramètre.', CURRENT_TIMESTAMP);
+INSERT INTO `llx_const` (`rowid`, `name`, `entity`, `value`, `type`, `visible`, `note`, `tms`) VALUES (NULL, 'LISTS_DEFAULT_IDENTIFIERS_TYPE', '1', 'AUCUN', 'chaine', '1', 'Défini le type par default à la création dun identifiant. Saisir le code en paramètre.', CURRENT_TIMESTAMP);
+INSERT INTO `llx_const` (`rowid`, `name`, `entity`, `value`, `type`, `visible`, `note`, `tms`) VALUES (NULL, 'LISTS_DEFAULT_SOFTWARES_TYPE', '1', 'AUCUN', 'chaine', '1', 'Défini le type par default à la création dun logiciel. Saisir le code en paramètre.', CURRENT_TIMESTAMP);
+
+INSERT INTO `llx_const` (`rowid`, `name`, `entity`, `value`, `type`, `visible`, `note`, `tms`) VALUES (NULL, 'LISTS_DEFAULT_DOMICILIATIONS_BANQUE', '1', '0', 'chaine', '1', 'Défini le type de tiers à afficher dans le champ banque. Saisir le code type de tiers en paramètre.', CURRENT_TIMESTAMP);

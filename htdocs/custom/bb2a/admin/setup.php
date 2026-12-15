@@ -1,0 +1,791 @@
+<?php
+/* Copyright (C) 2017  		Laurent Destailleur 	<eldy@users.sourceforge.net>
+ * Copyright (C) 2020-2025	Anthony Berton 			<anthony.berton@bb2a.fr>
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ */
+
+/**
+ * \file    bb2a/admin/setup.php
+ * \ingroup bb2a
+ * \brief   BB2A setup page.
+ */
+
+// Load Dolibarr environment
+$res = 0;
+// Try main.inc.php into web root known defined into CONTEXT_DOCUMENT_ROOT (not always defined)
+if (!$res && !empty($_SERVER["CONTEXT_DOCUMENT_ROOT"])) $res = @include $_SERVER["CONTEXT_DOCUMENT_ROOT"]."/main.inc.php";
+// Try main.inc.php into web root detected using web root calculated from SCRIPT_FILENAME
+$tmp = empty($_SERVER['SCRIPT_FILENAME']) ? '' : $_SERVER['SCRIPT_FILENAME']; $tmp2 = realpath(__FILE__); $i = strlen($tmp) - 1; $j = strlen($tmp2) - 1;
+while ($i > 0 && $j > 0 && isset($tmp[$i]) && isset($tmp2[$j]) && $tmp[$i] == $tmp2[$j]) { $i--; $j--; }
+if (!$res && $i > 0 && file_exists(substr($tmp, 0, ($i + 1))."/main.inc.php")) $res = @include substr($tmp, 0, ($i + 1))."/main.inc.php";
+if (!$res && $i > 0 && file_exists(dirname(substr($tmp, 0, ($i + 1)))."/main.inc.php")) $res = @include dirname(substr($tmp, 0, ($i + 1)))."/main.inc.php";
+// Try main.inc.php using relative path
+if (!$res && file_exists("../../main.inc.php")) $res = @include "../../main.inc.php";
+if (!$res && file_exists("../../../main.inc.php")) $res = @include "../../../main.inc.php";
+if (!$res) die("Include of main fails");
+
+global $langs, $user;
+
+// Libraries
+require_once DOL_DOCUMENT_ROOT."/core/lib/admin.lib.php";
+require_once '../lib/bb2a.lib.php';
+//require_once "../class/myclass.class.php";
+
+// Translations
+$langs->loadLangs(array("admin", "bb2a@bb2a"));
+
+// Access control
+if (!$user->admin) accessforbidden();
+
+// Parameters
+$action = GETPOST('action', 'aZ09');
+$backtopage = GETPOST('backtopage', 'alpha');
+
+$value = GETPOST('value', 'alpha');
+$label = GETPOST('label', 'alpha');
+$scandir = GETPOST('scan_dir', 'alpha');
+$type = 'myobject';
+
+
+
+isset($conf->global->BB2A_ADD_ACTION_TURNOVER) ? $conf->global->BB2A_ADD_ACTION_TURNOVER : $conf->global->BB2A_ADD_ACTION_TURNOVER = '' ;
+isset($conf->global->MAIN_NEED_EXPORT_PERMISSION_TO_READ_STATISTICS) ? $conf->global->MAIN_NEED_EXPORT_PERMISSION_TO_READ_STATISTICS : $conf->global->MAIN_NEED_EXPORT_PERMISSION_TO_READ_STATISTICS = '' ;
+isset($conf->global->BB2A_THIRDPARTY_CENTRALE) ? $conf->global->BB2A_THIRDPARTY_CENTRALE : $conf->global->BB2A_THIRDPARTY_CENTRALE = '' ;
+isset($conf->global->BB2A_THIRDPARTY_CENTRALE_CHECK) ? $conf->global->BB2A_THIRDPARTY_CENTRALE_CHECK : $conf->global->BB2A_THIRDPARTY_CENTRALE_CHECK = '' ;
+isset($conf->global->BB2A_THIRDPARTY_CENTRALE_CHECK_APE) ? $conf->global->BB2A_THIRDPARTY_CENTRALE_CHECK_APE : $conf->global->BB2A_THIRDPARTY_CENTRALE_CHECK_APE = '' ;
+isset($conf->global->MAIN_DEFAULT_PAYMENT_TERM_ID) ? $conf->global->MAIN_DEFAULT_PAYMENT_TERM_ID : $conf->global->MAIN_DEFAULT_PAYMENT_TERM_ID = '' ;
+isset($conf->global->MAIN_DEFAULT_PAYMENT_TYPE_ID) ? $conf->global->MAIN_DEFAULT_PAYMENT_TYPE_ID : $conf->global->MAIN_DEFAULT_PAYMENT_TYPE_ID = '' ;
+isset($conf->global->MAIN_HELPCENTER_LINKTOUSE) ? $conf->global->MAIN_HELPCENTER_LINKTOUSE :  $conf->global->MAIN_HELPCENTER_LINKTOUSE = '' ;
+isset($conf->global->MAIN_FEATURES_LEVEL) ? $conf->global->MAIN_FEATURES_LEVEL : $conf->global->MAIN_FEATURES_LEVEL = '' ;
+isset($conf->global->MAIN_HTML_TITLE) ? $conf->global->MAIN_HTML_TITLE : $conf->global->MAIN_HTML_TITLE = '' ;
+isset($conf->global->MAIN_APPLICATION_TITLE) ? $conf->global->MAIN_APPLICATION_TITLE : $conf->global->MAIN_APPLICATION_TITLE = '' ;
+isset($conf->global->MAIN_ONLY_LOGIN_ALLOWED) ? $conf->global->MAIN_ONLY_LOGIN_ALLOWED : $conf->global->MAIN_ONLY_LOGIN_ALLOWED = '' ;
+isset($conf->global->MAILING_LIMIT_SENDBYWEB) ? $conf->global->MAILING_LIMIT_SENDBYWEB : $conf->global->MAILING_LIMIT_SENDBYWEB = '' ;
+isset($conf->global->BB2A_REF_CLIENT) ? $conf->global->BB2A_REF_CLIENT : $conf->global->BB2A_REF_CLIENT = '' ;
+isset($conf->global->MAIN_NO_INPUT_PRICE_WITH_TAX) ? $conf->global->MAIN_NO_INPUT_PRICE_WITH_TAX : $conf->global->MAIN_NO_INPUT_PRICE_WITH_TAX = '' ;
+isset($conf->global->BB2A_DEPOSIT_REG_EXLUDE) ? $conf->global->BB2A_DEPOSIT_REG_EXLUDE : $conf->global->BB2A_DEPOSIT_REG_EXLUDE = '' ;
+isset($conf->global->BB2A_WARNING_MESG_EVERYBODY) ? $conf->global->BB2A_WARNING_MESG_EVERYBODY : $conf->global->BB2A_WARNING_MESG_EVERYBODY = '' ;
+isset($conf->global->BB2A_MESG_TIRDPARTY_NOMAIL) ? $conf->global->BB2A_MESG_TIRDPARTY_NOMAIL : $conf->global->BB2A_MESG_TIRDPARTY_NOMAIL = '' ;
+isset($conf->global->BB2A_MESG_TIRDPARTY_IDPROF) ? $conf->global->BB2A_MESG_TIRDPARTY_IDPROF : $conf->global->BB2A_MESG_TIRDPARTY_IDPROF = '' ;
+
+
+$arrayofparameters = array(
+	'BB2A_ADD_ACTION_TURNOVER'=>array('css'=>'minwidth200', 'enabled'=>1, 'default'=>'', 'type'=>'', 'help'=>'HelpUnderPropalandOrder'),
+	'MAIN_NEED_EXPORT_PERMISSION_TO_READ_STATISTICS'=>array('css'=>'minwidth200', 'enabled'=>1, 'default'=>'', 'type'=>''),
+	'BB2A_THIRDPARTY_CENTRALE'=>array('css'=>'minwidth200', 'enabled'=>1, 'default'=>'', 'type'=>''),	
+	'BB2A_THIRDPARTY_CENTRALE_CHECK_APE'=>array('css'=>'minwidth200', 'enabled'=>1, 'default'=>'', 'type'=>'', 'help'=>'HelpSocieteCheckCentraleAPE'),
+	'MAIN_DEFAULT_PAYMENT_TERM_ID'=>array('css'=>'minwidth200', 'enabled'=>1, 'default'=>'', 'type'=>''),
+	'MAIN_DEFAULT_PAYMENT_TYPE_ID'=>array('css'=>'minwidth200', 'enabled'=>1, 'default'=>'', 'type'=>''),
+	'MAIN_HELPCENTER_LINKTOUSE'=>array('css'=>'minwidth200', 'enabled'=>1, 'default'=>'', 'type'=>''),
+	'MAIN_FEATURES_LEVEL'=>array('css'=>'minwidth500', 'enabled'=>1, 'default'=>'', 'type'=>''),
+	'MAIN_HTML_TITLE'=>array('css'=>'minwidth500', 'enabled'=>1, 'default'=>'', 'type'=>''),
+	'MAIN_APPLICATION_TITLE'=>array('css'=>'minwidth500', 'enabled'=>1, 'default'=>'', 'type'=>''),
+	'MAIN_ONLY_LOGIN_ALLOWED'=>array('css'=>'minwidth500', 'enabled'=>1, 'default'=>'', 'type'=>''),
+	'MAILING_LIMIT_SENDBYWEB'=>array('css'=>'minwidth500', 'enabled'=>1, 'default'=>'', 'type'=>''),
+	'BB2A_REF_CLIENT'=>array('css'=>'minwidth500', 'enabled'=>1, 'default'=>'', 'type'=>''),
+	'MAIN_NO_INPUT_PRICE_WITH_TAX'=>array('css'=>'minwidth500', 'enabled'=>1, 'default'=>'', 'type'=>''),
+	'BB2A_DEPOSIT_REG_EXLUDE'=>array('css'=>'minwidth500', 'enabled'=>1, 'default'=>'', 'type'=>''),
+	'BB2A_WARNING_MESG_EVERYBODY'=>array('css'=>'minwidth500', 'enabled'=>1, 'default'=>'', 'type'=>''),
+	'BB2A_MESG_TIRDPARTY_NOMAIL'=>array('css'=>'minwidth500', 'enabled'=>1, 'default'=>'', 'type'=>''),
+	'BB2A_MESG_TIRDPARTY_IDPROF'=>array('css'=>'minwidth500', 'enabled'=>1, 'default'=>'', 'type'=>'')
+);
+
+$error = 0;
+$setupnotempty = 0;
+
+/*
+ * Actions
+ */
+
+include DOL_DOCUMENT_ROOT.'/core/actions_setmoduleoptions.inc.php';
+if ($action == 'updateMask') {
+	$maskconstorder = GETPOST('maskconstorder', 'alpha');
+	$maskorder = GETPOST('maskorder', 'alpha');
+
+	if ($maskconstorder) {
+		$res = dolibarr_set_const($db, $maskconstorder, $maskorder, 'chaine', 0, '', $conf->entity);
+		if (!($res > 0)) {
+			$error++;
+		}
+	}
+
+	if (!$error) {
+		setEventMessages($langs->trans("SetupSaved"), null, 'mesgs');
+	} else {
+		setEventMessages($langs->trans("Error"), null, 'errors');
+	}
+} elseif ($action == 'specimen') {
+	$modele = GETPOST('module', 'alpha');
+	$tmpobjectkey = GETPOST('object');
+
+	$tmpobject = new $tmpobjectkey($db);
+	$tmpobject->initAsSpecimen();
+
+	// Search template files
+	$file = ''; $classname = ''; $filefound = 0;
+	$dirmodels = array_merge(array('/'), (array) $conf->modules_parts['models']);
+	foreach ($dirmodels as $reldir) {
+		$file = dol_buildpath($reldir."core/modules/bb2a/doc/pdf_".$modele."_".strtolower($tmpobjectkey).".modules.php", 0);
+		if (file_exists($file)) {
+			$filefound = 1;
+			$classname = "pdf_".$modele;
+			break;
+		}
+	}
+
+	if ($filefound) {
+		require_once $file;
+
+		$module = new $classname($db);
+
+		if ($module->write_file($tmpobject, $langs) > 0) {
+			header("Location: ".DOL_URL_ROOT."/document.php?modulepart=".strtolower($tmpobjectkey)."&file=SPECIMEN.pdf");
+			return;
+		} else {
+			setEventMessages($module->error, null, 'errors');
+			dol_syslog($module->error, LOG_ERR);
+		}
+	} else {
+		setEventMessages($langs->trans("ErrorModuleNotFound"), null, 'errors');
+		dol_syslog($langs->trans("ErrorModuleNotFound"), LOG_ERR);
+	}
+} elseif ($action == 'setmod') {
+	// TODO Check if numbering module chosen can be activated by calling method canBeActivated
+	$tmpobjectkey = GETPOST('object');
+	if (!empty($tmpobjectkey)) {
+		$constforval = 'BB2A_'.strtoupper($tmpobjectkey)."_ADDON";
+		dolibarr_set_const($db, $constforval, $value, 'chaine', 0, '', $conf->entity);
+	}
+} elseif ($action == 'set') { // Activate a model
+	$ret = addDocumentModel($value, $type, $label, $scandir);
+} elseif ($action == 'del') {
+	$ret = delDocumentModel($value, $type);
+	if ($ret > 0) {
+		$tmpobjectkey = GETPOST('object');
+		if (!empty($tmpobjectkey)) {
+			$constforval = 'BB2A_'.strtoupper($tmpobjectkey).'_ADDON_PDF';
+			if ($conf->global->$constforval == "$value") dolibarr_del_const($db, $constforval, $conf->entity);
+		}
+	}
+} elseif ($action == 'setdoc') { // Set or unset default model
+	$tmpobjectkey = GETPOST('object');
+	if (!empty($tmpobjectkey)) {
+		$constforval = 'BB2A_'.strtoupper($tmpobjectkey).'_ADDON_PDF';
+		if (dolibarr_set_const($db, $constforval, $value, 'chaine', 0, '', $conf->entity)) {
+			// The constant that was read before the new set
+			// We therefore requires a variable to have a coherent view
+			$conf->global->$constforval = $value;
+		}
+
+		// We disable/enable the document template (into llx_document_model table)
+		$ret = delDocumentModel($value, $type);
+		if ($ret > 0) {
+			$ret = addDocumentModel($value, $type, $label, $scandir);
+		}
+	}
+} elseif ($action == 'unsetdoc') {
+	$tmpobjectkey = GETPOST('object');
+	if (!empty($tmpobjectkey)) {
+		$constforval = 'BB2A_'.strtoupper($tmpobjectkey).'_ADDON_PDF';
+		dolibarr_del_const($db, $constforval, $conf->entity);
+	}
+}
+
+
+
+/*
+ * View
+ */
+
+$form = new Form($db);
+
+$dirmodels = array_merge(array('/'), (array) $conf->modules_parts['models']);
+
+$page_name = "BB2ASetup";
+llxHeader('', $langs->trans($page_name));
+
+// Subheader
+$linkback = '<a href="'.($backtopage ? $backtopage : DOL_URL_ROOT.'/admin/modules.php?restore_lastsearch_values=1').'">'.$langs->trans("BackToModuleList").'</a>';
+
+print load_fiche_titre($langs->trans($page_name), $linkback, 'object_bb2a@bb2a');
+
+// Configuration header
+$head = bb2aAdminPrepareHead();
+print dol_get_fiche_head($head, 'settings', '', -1, "bb2a@bb2a");
+
+// Setup page goes here
+echo '<span class="opacitymedium">'.$langs->trans("BB2ASetupPage").'</span><br><br>';
+
+
+print '<form method="POST" action="'.$_SERVER["PHP_SELF"].'">';
+print '<input type="hidden" name="token" value="'.newToken().'">';
+print '<input type="hidden" name="action" value="update">';
+
+print load_fiche_titre($langs->trans("GlobalOptions"), '', '');
+
+print '<table class="noborder centpercent">';
+
+print '<tr class="liste_titre"><td class="titlefield">'.$langs->trans("Parameter").'</td><td align="center" width="20">&nbsp</td><td align="center" width="100">'.$langs->trans("Value").'</td></tr>';
+
+print '<tr class="oddeven"><td>'.$form->textwithpicto($langs->trans("BB2A_ADD_ACTION_TURNOVER"), $langs->trans($arrayofparameters['BB2A_ADD_ACTION_TURNOVER']['help'])).'</td><td align="center" width="20">&nbsp</td><td align="right" width="100">';
+if ($conf->use_javascript_ajax) {
+		print ajax_constantonoff('BB2A_ADD_ACTION_TURNOVER');
+} else {
+	print $form->selectyesno('BB2A_ADD_ACTION_TURNOVER', (!empty($conf->global->BB2A_ADD_ACTION_TURNOVER)) ? $conf->global->BB2A_ADD_ACTION_TURNOVER : 0, 1);
+}
+print '<tr class="oddeven"><td>'.$langs->trans("MAIN_NEED_EXPORT_PERMISSION_TO_READ_STATISTICS").'</td><td align="center" width="20">&nbsp</td><td align="right" width="100">';
+if ($conf->use_javascript_ajax) {
+	print ajax_constantonoff('MAIN_NEED_EXPORT_PERMISSION_TO_READ_STATISTICS');
+} else {
+	print $form->selectyesno('MAIN_NEED_EXPORT_PERMISSION_TO_READ_STATISTICS', (!empty($conf->global->MAIN_NEED_EXPORT_PERMISSION_TO_READ_STATISTICS)) ? $conf->global->MAIN_NEED_EXPORT_PERMISSION_TO_READ_STATISTICS : 0, 1);
+}
+print '<tr class="oddeven"><td>'.$langs->trans("BB2A_PHONE_NUMBER_ONLY").'</td><td align="center" width="20">&nbsp</td><td align="right" width="100">';
+if ($conf->use_javascript_ajax) {
+	print ajax_constantonoff('BB2A_PHONE_NUMBER_ONLY');
+} else {
+	print $form->selectyesno('BB2A_PHONE_NUMBER_ONLY', (!empty($conf->global->BB2A_PHONE_NUMBER_ONLY)) ? $conf->global->BB2A_PHONE_NUMBER_ONLY : 0, 1);
+}
+print '</td></tr>';
+print '<tr class="oddeven"><td>'.$langs->trans("MAIN_ALL_TO_UPPER").'</td><td align="center" width="20">&nbsp</td><td align="right" width="100">';
+if ($conf->use_javascript_ajax) {
+	print ajax_constantonoff('MAIN_ALL_TO_UPPER');
+} else {
+	print $form->selectyesno('MAIN_ALL_TO_UPPER', (!empty($conf->global->MAIN_ALL_TO_UPPER)) ? $conf->global->MAIN_ALL_TO_UPPER : 0, 1);
+}
+print '</td></tr>';
+print '<tr class="oddeven"><td>'.$langs->trans("MAIN_FIRST_TO_UPPER").'</td><td align="center" width="20">&nbsp</td><td align="right" width="100">';
+if ($conf->use_javascript_ajax) {
+	print ajax_constantonoff('MAIN_FIRST_TO_UPPER');
+} else {
+	print $form->selectyesno('MAIN_FIRST_TO_UPPER', (!empty($conf->global->MAIN_FIRST_TO_UPPER)) ? $conf->global->MAIN_FIRST_TO_UPPER : 0, 1);
+}
+print '</td></tr>';
+print '<tr class="oddeven"><td>'.$langs->trans("MAIN_ALL_TOWN_TO_UPPER").'</td><td align="center" width="20">&nbsp</td><td align="right" width="100">';
+if ($conf->use_javascript_ajax) {
+	print ajax_constantonoff('MAIN_ALL_TOWN_TO_UPPER');
+} else {
+	print $form->selectyesno('MAIN_ALL_TOWN_TO_UPPER', (!empty($conf->global->MAIN_ALL_TOWN_TO_UPPER)) ? $conf->global->MAIN_ALL_TOWN_TO_UPPER : 0, 1);
+}
+print '</td></tr>';
+print '<tr class="oddeven"><td>'.$langs->trans("MAIN_AUTOFILL_TOWNFROMZIP").'</td><td align="center" width="20">&nbsp</td><td align="right" width="100">';
+if ($conf->use_javascript_ajax) {
+	print ajax_constantonoff('MAIN_AUTOFILL_TOWNFROMZIP');
+} else {
+	print $form->selectyesno('MAIN_AUTOFILL_TOWNFROMZIP', (!empty($conf->global->MAIN_AUTOFILL_TOWNFROMZIP)) ? $conf->global->MAIN_AUTOFILL_TOWNFROMZIP : 0, 1);
+}
+print '</td></tr>';
+print '<tr class="oddeven"><td>'.$langs->trans("MAIN_USE_ZIPTOWN_DICTIONNARY").'</td><td align="center" width="20">&nbsp</td><td align="right" width="100">';
+if ($conf->use_javascript_ajax) {
+	print ajax_constantonoff('MAIN_USE_ZIPTOWN_DICTIONNARY');
+} else {
+	print $form->selectyesno('MAIN_USE_ZIPTOWN_DICTIONNARY', (!empty($conf->global->MAIN_USE_ZIPTOWN_DICTIONNARY)) ? $conf->global->MAIN_USE_ZIPTOWN_DICTIONNARY : 0, 1);
+}
+print '</td></tr>';
+print '<tr class="oddeven"><td>'.$langs->trans("BB2A_THIRDPARTY_CENTRALE").'</td><td align="center" width="20">&nbsp</td><td align="right" width="100">';
+if ($conf->use_javascript_ajax) {
+	print ajax_constantonoff('BB2A_THIRDPARTY_CENTRALE');
+} else {
+	print $form->selectyesno('BB2A_THIRDPARTY_CENTRALE', (!empty($conf->global->BB2A_THIRDPARTY_CENTRALE)) ? $conf->global->BB2A_THIRDPARTY_CENTRALE : 0, 1);
+}
+print '</td></tr>';
+print '<tr class="oddeven"><td>'.$form->textwithpicto($langs->trans("BB2A_THIRDPARTY_CENTRALE_CHECK_APE"), $langs->trans($arrayofparameters['BB2A_THIRDPARTY_CENTRALE_CHECK_APE']['help'])).'</td><td align="center" width="20">&nbsp</td>';
+print '<td align="right" width="100"><input name="BB2A_THIRDPARTY_CENTRALE_CHECK_APE"  class="flat minwidth200" value="'.$conf->global->BB2A_THIRDPARTY_CENTRALE_CHECK_APE.'">';
+print '</td></tr>';
+print '<tr class="oddeven"><td>'.$langs->trans("SOCIETE_DISABLE_STATE").'</td><td align="center" width="20">&nbsp</td><td align="right" width="100">';
+if ($conf->use_javascript_ajax) {
+	print ajax_constantonoff('SOCIETE_DISABLE_STATE');
+} else {
+	print $form->selectyesno('SOCIETE_DISABLE_STATE', (!empty($conf->global->SOCIETE_DISABLE_STATE)) ? $conf->global->SOCIETE_DISABLE_STATE : 0, 1);
+}
+print '</td></tr>';
+print '<tr class="oddeven"><td>'.$langs->trans("USER_DISABLE_STATE").'</td><td align="center" width="20">&nbsp</td><td align="right" width="100">';
+if ($conf->use_javascript_ajax) {
+	print ajax_constantonoff('USER_DISABLE_STATE');
+} else {
+	print $form->selectyesno('USER_DISABLE_STATE', (!empty($conf->global->USER_DISABLE_STATE)) ? $conf->global->SOCIETE_DISABLE_STATE : 0, 1);
+}
+print '</td></tr>';
+print '<tr class="oddeven"><td>'.$langs->trans("MAIN_DISABLE_FREE_LINES").'</td><td align="center" width="20">&nbsp</td><td align="right" width="100">';
+if ($conf->use_javascript_ajax) {
+	print ajax_constantonoff('MAIN_DISABLE_FREE_LINES');
+} else {
+	print $form->selectyesno('MAIN_DISABLE_FREE_LINES', (!empty($conf->global->MAIN_DISABLE_FREE_LINES)) ? $conf->global->MAIN_DISABLE_FREE_LINES : 0, 1);
+}
+print '</td></tr>';
+print '<tr class="oddeven"><td>'.$langs->trans("MAIN_DEFAULT_PAYMENT_TERM_ID").'</td><td align="center" width="20">&nbsp</td><td align="right" width="100">';
+$form->select_conditions_paiements($conf->global->MAIN_DEFAULT_PAYMENT_TERM_ID, 'MAIN_DEFAULT_PAYMENT_TERM_ID', 'CRDT', 1, 1, 1, 0, -1);
+print '</td></tr>';
+print '<tr class="oddeven"><td>'.$langs->trans("MAIN_DEFAULT_PAYMENT_TYPE_ID").'</td><td align="center" width="20">&nbsp</td><td align="right" width="100">';
+$form->select_types_paiements($conf->global->MAIN_DEFAULT_PAYMENT_TYPE_ID, 'MAIN_DEFAULT_PAYMENT_TYPE_ID', 'CRDT', 0, 1, 1, 0, 1);
+print '</td></tr>';
+print '<tr class="oddeven"><td>'.$langs->trans("MAIN_HELPCENTER_LINKTOUSE").'</td><td align="center" width="20">&nbsp</td>';
+print '<td align="right" width="100"><input name="MAIN_HELPCENTER_LINKTOUSE"  class="flat minwidth200"value="'.$conf->global->MAIN_HELPCENTER_LINKTOUSE.'"></td></tr>';
+print '<tr class="oddeven"><td>'.$langs->trans("BB2A_DEPOSIT_REG_EXLUDE").'</td><td align="center" width="20">&nbsp</td>';
+print '<td align="right" width="100"><input name="BB2A_DEPOSIT_REG_EXLUDE"  class="flat minwidth200"value="'.$conf->global->BB2A_DEPOSIT_REG_EXLUDE.'"></td></tr>';
+print '</table>';
+
+print load_fiche_titre($langs->trans("MailOptions"), '', '');
+print '<table class="noborder centpercent">';
+print '<tr class="liste_titre"><td class="titlefield">'.$langs->trans("Parameter").'</td><td align="center" width="20">&nbsp</td><td align="center" width="100">'.$langs->trans("Value").'</td></tr>';
+print '<tr class="oddeven"><td>'.$langs->trans("MAIL_FORCE_DELIVERY_RECEIPT_PROPAL").'</td><td align="center" width="20">&nbsp</td><td align="right" width="100">';
+if ($conf->use_javascript_ajax) {
+	print ajax_constantonoff('MAIL_FORCE_DELIVERY_RECEIPT_PROPAL');
+} else {
+	print $form->selectyesno('MAIL_FORCE_DELIVERY_RECEIPT_PROPAL', (!empty($conf->global->MAIL_FORCE_DELIVERY_RECEIPT_PROPAL)) ? $conf->global->MAIL_FORCE_DELIVERY_RECEIPT_PROPAL : 0, 1);
+}
+print '</td></tr>';
+print '<tr class="oddeven"><td>'.$langs->trans("MAIL_FORCE_DELIVERY_RECEIPT_ORDER").'</td><td align="center" width="20">&nbsp</td><td align="right" width="100">';
+if ($conf->use_javascript_ajax) {
+	print ajax_constantonoff('MAIL_FORCE_DELIVERY_RECEIPT_ORDER');
+} else {
+	print $form->selectyesno('MAIL_FORCE_DELIVERY_RECEIPT_ORDER', (!empty($conf->global->MAIL_FORCE_DELIVERY_RECEIPT_ORDER)) ? $conf->global->MAIL_FORCE_DELIVERY_RECEIPT_ORDER : 0, 1);
+}
+print '</td></tr>';
+print '<tr class="oddeven"><td>'.$langs->trans("MAIL_FORCE_DELIVERY_RECEIPT_INVOICE").'</td><td align="center" width="20">&nbsp</td><td align="right" width="100">';
+if ($conf->use_javascript_ajax) {
+	print ajax_constantonoff('MAIL_FORCE_DELIVERY_RECEIPT_INVOICE');
+} else {
+	print $form->selectyesno('MAIL_FORCE_DELIVERY_RECEIPT_INVOICE', (!empty($conf->global->MAIL_FORCE_DELIVERY_RECEIPT_INVOICE)) ? $conf->global->MAIL_FORCE_DELIVERY_RECEIPT_INVOICE : 0, 1);
+}
+print '</td></tr>';
+print '<tr class="oddeven"><td>'.$langs->trans("MAILING_LIMIT_SENDBYWEB").'</td><td align="center" width="20">&nbsp</td>';
+print '<td align="right" width="100"><input name="MAILING_LIMIT_SENDBYWEB"  class="flat minwidth200"value="'.$conf->global->MAILING_LIMIT_SENDBYWEB.'">';
+print '</td></tr>';
+print '</table>';
+
+print load_fiche_titre($langs->trans("DisplayOptions"), '', '');
+print '<table class="noborder centpercent">';
+print '<tr class="liste_titre"><td class="titlefield">'.$langs->trans("Parameter").'</td><td align="center" width="20">&nbsp</td><td align="center" width="100">'.$langs->trans("Value").'</td></tr>';
+print '<tr class="oddeven"><td>'.$langs->trans("BB2A_NOCSS").'</td><td align="center" width="20">&nbsp</td><td align="right" width="100">';
+if ($conf->use_javascript_ajax) {
+	print ajax_constantonoff('BB2A_NOCCS', array(), null, 0, 0, 1);
+} else {
+	print $form->selectyesno('BB2A_NOCCS', (!getdolglobalint('BB2A_NOCCS')) ? getdolglobalint('BB2A_NOCCS') : 0, 1);
+}
+print '<tr class="oddeven"><td>'.$langs->trans("MAIN_HIDE_POWERED_BY").'</td><td align="center" width="20">&nbsp</td><td align="right" width="100">';
+if ($conf->use_javascript_ajax) {
+	print ajax_constantonoff('MAIN_HIDE_POWERED_BY');
+} else {
+	print $form->selectyesno('MAIN_HIDE_POWERED_BY', (!empty($conf->global->MAIN_HIDE_POWERED_BY)) ? $conf->global->MAIN_HIDE_POWERED_BY : 0, 1);
+}
+print '</td></tr>';
+print '<tr class="oddeven"><td>'.$langs->trans("MAIN_HTML_TITLE").'</td><td align="center" width="20">&nbsp</td><td align="right" width="100">';
+$arrval = array('0' => $langs->trans("Never"), '1' => $langs->trans("LandingPage"), '/showapp/' => $langs->trans("Always"));
+print $form->selectarray("MAIN_HTML_TITLE", $arrval, $conf->global->MAIN_HTML_TITLE);
+print '</td></tr>';
+print '<tr class="oddeven"><td>'.$langs->trans("MAIN_APPLICATION_TITLE").'</td><td align="center" width="20">&nbsp</td>';
+print '<td align="right" width="100"><input name="MAIN_APPLICATION_TITLE"  class="flat minwidth200"value="'.$conf->global->MAIN_APPLICATION_TITLE.'">';
+print '</td></tr>';
+print '<tr class="oddeven"><td>'.$langs->trans("MAIN_CHECKBOX_LEFT_COLUMN").'</td><td align="center" width="20">&nbsp</td><td align="right" width="100">';
+if ($conf->use_javascript_ajax) {
+	print ajax_constantonoff('MAIN_CHECKBOX_LEFT_COLUMN');
+} else {
+	print $form->selectyesno('MAIN_CHECKBOX_LEFT_COLUMN', (!empty($conf->global->MAIN_CHECKBOX_LEFT_COLUMN)) ? $conf->global->MAIN_CHECKBOX_LEFT_COLUMN : 0, 1);
+}
+print '</td></tr>';
+print '<tr class="oddeven"><td>'.$langs->trans("MAIN_NO_INPUT_PRICE_WITH_TAX").'</td><td align="center" width="20">&nbsp</td><td align="right" width="100">';
+if ($conf->use_javascript_ajax) {
+	print ajax_constantonoff('MAIN_NO_INPUT_PRICE_WITH_TAX');
+} else {
+	print $form->selectyesno('MAIN_NO_INPUT_PRICE_WITH_TAX', (!empty($conf->global->MAIN_NO_INPUT_PRICE_WITH_TAX)) ? $conf->global->MAIN_NO_INPUT_PRICE_WITH_TAX : 0, 1);
+}
+print '</td></tr>';
+
+
+print '</table>';
+
+if (!empty($user->admin)) {
+	print load_fiche_titre($langs->trans("AdminOptions"), '', '');
+	print '<table class="noborder centpercent">';
+	print '<tr class="liste_titre"><td class="titlefield">'.$langs->trans("Parameter").'</td><td align="center" width="20">&nbsp</td><td align="center" width="100">'.$langs->trans("Value").'</td></tr>';
+	print '<tr class="oddeven"><td>'.$langs->trans("BB2A_REF_CLIENT").'</td><td align="center" width="20">&nbsp</td>';
+	print '<td align="right" width="100"><input name="BB2A_REF_CLIENT"  class="flat minwidth200"value="'.$conf->global->BB2A_REF_CLIENT.'"></td></tr>';
+	if (DOL_VERSION >= '16.0.0') {
+		print '<tr class="oddeven"><td>'.$langs->trans("MAIN_ALLOW_BACKUP_BY_EMAIL").'</td><td align="center" width="20">&nbsp</td><td align="right" width="100">';
+		if ($conf->use_javascript_ajax) {
+			print ajax_constantonoff('MAIN_ALLOW_BACKUP_BY_EMAIL');
+		} else {
+			print $form->selectyesno('MAIN_ALLOW_BACKUP_BY_EMAIL', (!empty($conf->global->MAIN_ALLOW_BACKUP_BY_EMAIL)) ? $conf->global->MAIN_ALLOW_BACKUP_BY_EMAIL : 0, 1);
+		}
+		print '</td></tr>';
+	}
+	print '<tr class="oddeven"><td>'.$langs->trans("MAIN_SHOW_TECHNICAL_ID").'</td><td align="center" width="20">&nbsp</td><td align="right" width="100">';
+	if ($conf->use_javascript_ajax) {
+		print ajax_constantonoff('MAIN_SHOW_TECHNICAL_ID');
+	} else {
+		print $form->selectyesno('MAIN_SHOW_TECHNICAL_ID', (!empty($conf->global->MAIN_SHOW_TECHNICAL_ID)) ? $conf->global->MAIN_SHOW_TECHNICAL_ID : 0, 1);
+	}
+	print '</td></tr>';
+	print '<tr class="oddeven"><td>'.$langs->trans("MAIN_OPTIMIZE_SPEED").'</td><td align="center" width="20">&nbsp</td><td align="right" width="100">';
+	if ($conf->use_javascript_ajax) {
+		print ajax_constantonoff('MAIN_OPTIMIZE_SPEED');
+	} else {
+		print $form->selectyesno('MAIN_OPTIMIZE_SPEED', (!empty($conf->global->MAIN_OPTIMIZE_SPEED)) ? $conf->global->MAIN_OPTIMIZE_SPEED : 0, 1);
+	}
+	print '</td></tr>';
+	print '<tr class="oddeven"><td>'.$langs->trans("MAIN_FEATURES_LEVEL").'</td><td align="center" width="20">&nbsp</td><td align="right" width="100">';
+	$arrval = array('-1' => $langs->trans("MAIN_FEATURES_LEVEL_"), '0' => $langs->trans("MAIN_FEATURES_LEVEL_0"), '1' => $langs->trans("MAIN_FEATURES_LEVEL_1"), '2' => $langs->trans("MAIN_FEATURES_LEVEL_2"));
+	print $form->selectarray("MAIN_FEATURES_LEVEL", $arrval, $conf->global->MAIN_FEATURES_LEVEL);
+	print '</td></tr>';
+	print '<tr class="oddeven"><td>'.$langs->trans("MAIN_ONLY_LOGIN_ALLOWED").'</td><td align="center" width="20">&nbsp</td>';
+	print '<td align="right" width="100"><input name="MAIN_ONLY_LOGIN_ALLOWED"  class="flat minwidth200"value="'.$conf->global->MAIN_ONLY_LOGIN_ALLOWED.'"></td></tr>';
+	print '<tr class="oddeven"><td>'.$langs->trans("BB2A_WARNING_MESG_EVERYBODY").'</td><td align="center" width="20">&nbsp</td>';
+	print '<td align="right" width="100"><input name="BB2A_WARNING_MESG_EVERYBODY"  class="flat minwidth200"value="'.$conf->global->BB2A_WARNING_MESG_EVERYBODY.'"></td></tr>';
+	print '<tr class="oddeven"><td>'.$langs->trans("BB2A_MESG_TIRDPARTY_NOMAIL").'</td><td align="center" width="20">&nbsp</td>';
+	print '<td align="right" width="100"><input name="BB2A_MESG_TIRDPARTY_NOMAIL"  class="flat minwidth200"value="'.$conf->global->BB2A_MESG_TIRDPARTY_NOMAIL.'"></td></tr>';
+	print '<tr class="oddeven"><td>'.$langs->trans("BB2A_MESG_TIRDPARTY_IDPROF").'</td><td align="center" width="20">&nbsp</td>';
+	print '<td align="right" width="100"><input name="BB2A_MESG_TIRDPARTY_IDPROF"  class="flat minwidth200"value="'.$conf->global->BB2A_MESG_TIRDPARTY_IDPROF.'"></td></tr>';
+	print '</table>';
+}
+
+print load_fiche_titre($langs->trans("ThirdPartiesOptions"), '', '');
+print '<table class="noborder centpercent">';
+print '<tr class="liste_titre"><td class="titlefield">'.$langs->trans("Parameter").'</td><td align="center" width="20">&nbsp</td><td align="center" width="100">'.$langs->trans("Value").'</td></tr>';
+print '<tr class="oddeven"><td>'.$langs->trans("THIRDPARTY_SUGGEST_ALSO_ADDRESS_CREATION").'</td><td align="center" width="20">&nbsp</td><td align="right" width="100">';
+if ($conf->use_javascript_ajax) {
+	print ajax_constantonoff('THIRDPARTY_SUGGEST_ALSO_ADDRESS_CREATION');
+} else {
+	print $form->selectyesno('THIRDPARTY_SUGGEST_ALSO_ADDRESS_CREATION', (!empty($conf->global->THIRDPARTY_SUGGEST_ALSO_ADDRESS_CREATION)) ? $conf->global->THIRDPARTY_SUGGEST_ALSO_ADDRESS_CREATION : 0, 1);
+}
+print '</td></tr>';
+print '<tr class="oddeven"><td>'.$langs->trans("THIRDPARTY_DEFAULT_CREATE_CONTACT").'</td><td align="center" width="20">&nbsp</td><td align="right" width="100">';
+if ($conf->use_javascript_ajax) {
+	print ajax_constantonoff('THIRDPARTY_DEFAULT_CREATE_CONTACT');
+} else {
+	print $form->selectyesno('THIRDPARTY_DEFAULT_CREATE_CONTACT', (!empty($conf->global->THIRDPARTY_DEFAULT_CREATE_CONTACT)) ? $conf->global->THIRDPARTY_DEFAULT_CREATE_CONTACT : 0, 1);
+}
+print '</td></tr>';
+print '</table>';
+
+print '<br><div class="center">';
+print '<input class="button button-save" type="submit" value="'.$langs->trans("Save").'">';
+print '</div>';
+
+print '</form>';
+print '<br>';
+
+/*
+print load_fiche_titre($langs->trans("Other"), '', '');
+
+if ($action == 'edit') {
+	print '<form method="POST" action="'.$_SERVER["PHP_SELF"].'">';
+	print '<input type="hidden" name="token" value="'.newToken().'">';
+	print '<input type="hidden" name="action" value="update">';
+
+	print '<table class="noborder centpercent">';
+	print '<tr class="liste_titre"><td class="titlefield">'.$langs->trans("Parameter").'</td><td>'.$langs->trans("Value").'</td></tr>';
+
+	print '<tr class="oddeven"><td>'.$langs->trans("BB2A_PDF_PROPAL_NO_DETAIL_PRICE").'</td><td>';
+	if ($conf->use_javascript_ajax) {
+		print ajax_constantonoff('BB2A_PDF_PROPAL_NO_DETAIL_PRICE');
+	} else {
+		$arrval = array('0' => $langs->trans("No"), '1' => $langs->trans("Yes"));
+		print $form->selectarray("BB2A_PDF_PROPAL_NO_DETAIL_PRICE", $arrval, $conf->global->BB2A_PDF_PROPAL_NO_DETAIL_PRICE);
+	}
+	print '</td></tr>';
+
+	foreach ($arrayofparameters as $key => $val) {
+		print '<tr class="oddeven"><td>';
+		$tooltiphelp = (($langs->trans($key.'Tooltip') != $key.'Tooltip') ? $langs->trans($key.'Tooltip') : '');
+		print $form->textwithpicto($langs->trans($key), $tooltiphelp);
+		print '</td><td><input name="'.$key.'"  class="flat '.(empty($val['css']) ? 'minwidth200' : $val['css']).'" value="'.$conf->global->$key.'"></td></tr>';
+	}
+	print '</table>';
+
+	print '<br><div class="center">';
+	print '<input class="button button-save" type="submit" value="'.$langs->trans("Save").'">';
+	print '</div>';
+
+	print '</form>';
+	print '<br>';
+} else {
+	if (!empty($arrayofparameters)) {
+		print '<table class="noborder centpercent">';
+		print '<tr class="liste_titre"><td class="titlefield">'.$langs->trans("Parameter").'</td><td>'.$langs->trans("Value").'</td></tr>';
+
+		foreach ($arrayofparameters as $key => $val) {
+			$setupnotempty++;
+
+			print '<tr class="oddeven"><td>';
+			$tooltiphelp = (($langs->trans($key.'Tooltip') != $key.'Tooltip') ? $langs->trans($key.'Tooltip') : '');
+			print $form->textwithpicto($langs->trans($key), $tooltiphelp);
+			print '</td><td>'.$conf->global->$key.'</td></tr>';
+		}
+
+		print '</table>';
+
+		print '<div class="tabsAction">';
+		print '<a class="butAction" href="'.$_SERVER["PHP_SELF"].'?action=edit">'.$langs->trans("Modify").'</a>';
+		print '</div>';
+	} else {
+		print '<br>'.$langs->trans("NothingToSetup");
+	}
+}*/
+
+
+$moduledir = 'bb2a';
+$myTmpObjects = array();
+$myTmpObjects['MyObject'] = array('includerefgeneration'=>0, 'includedocgeneration'=>0);
+
+
+foreach ($myTmpObjects as $myTmpObjectKey => $myTmpObjectArray) {
+	if ($myTmpObjectKey == 'MyObject') continue;
+	if ($myTmpObjectArray['includerefgeneration']) {
+		/*
+		 * Orders Numbering model
+		 */
+		$setupnotempty++;
+
+		print load_fiche_titre($langs->trans("NumberingModules", $myTmpObjectKey), '', '');
+
+		print '<table class="noborder centpercent">';
+		print '<tr class="liste_titre">';
+		print '<td>'.$langs->trans("Name").'</td>';
+		print '<td>'.$langs->trans("Description").'</td>';
+		print '<td class="nowrap">'.$langs->trans("Example").'</td>';
+		print '<td class="center" width="60">'.$langs->trans("Status").'</td>';
+		print '<td class="center" width="16">'.$langs->trans("ShortInfo").'</td>';
+		print '</tr>'."\n";
+
+		clearstatcache();
+
+		foreach ($dirmodels as $reldir) {
+			$dir = dol_buildpath($reldir."core/modules/".$moduledir);
+
+			if (is_dir($dir)) {
+				$handle = opendir($dir);
+				if (is_resource($handle)) {
+					while (($file = readdir($handle)) !== false) {
+						if (strpos($file, 'mod_'.strtolower($myTmpObjectKey).'_') === 0 && substr($file, dol_strlen($file) - 3, 3) == 'php') {
+							$file = substr($file, 0, dol_strlen($file) - 4);
+
+							require_once $dir.'/'.$file.'.php';
+
+							$module = new $file($db);
+
+							// Show modules according to features level
+							if ($module->version == 'development' && $conf->global->MAIN_FEATURES_LEVEL < 2) continue;
+							if ($module->version == 'experimental' && $conf->global->MAIN_FEATURES_LEVEL < 1) continue;
+
+							if ($module->isEnabled()) {
+								dol_include_once('/'.$moduledir.'/class/'.strtolower($myTmpObjectKey).'.class.php');
+
+								print '<tr class="oddeven"><td>'.$module->name."</td><td>\n";
+								print $module->info();
+								print '</td>';
+
+								// Show example of numbering model
+								print '<td class="nowrap">';
+								$tmp = $module->getExample();
+								if (preg_match('/^Error/', $tmp)) {
+									$langs->load("errors");
+									print '<div class="error">'.$langs->trans($tmp).'</div>';
+								} elseif ($tmp == 'NotConfigured') print $langs->trans($tmp);
+								else print $tmp;
+								print '</td>'."\n";
+
+								print '<td class="center">';
+								$constforvar = 'BB2A_'.strtoupper($myTmpObjectKey).'_ADDON';
+								if ($conf->global->$constforvar == $file) {
+									print img_picto($langs->trans("Activated"), 'switch_on');
+								} else {
+									print '<a href="'.$_SERVER["PHP_SELF"].'?action=setmod&token='.newToken().'&object='.strtolower($myTmpObjectKey).'&value='.urlencode($file).'">';
+									print img_picto($langs->trans("Disabled"), 'switch_off');
+									print '</a>';
+								}
+								print '</td>';
+
+								$mytmpinstance = new $myTmpObjectKey($db);
+								$mytmpinstance->initAsSpecimen();
+
+								// Info
+								$htmltooltip = '';
+								$htmltooltip .= ''.$langs->trans("Version").': <b>'.$module->getVersion().'</b><br>';
+
+								$nextval = $module->getNextValue($mytmpinstance);
+								if ("$nextval" != $langs->trans("NotAvailable")) {  // Keep " on nextval
+									$htmltooltip .= ''.$langs->trans("NextValue").': ';
+									if ($nextval) {
+										if (preg_match('/^Error/', $nextval) || $nextval == 'NotConfigured')
+											$nextval = $langs->trans($nextval);
+											$htmltooltip .= $nextval.'<br>';
+									} else {
+										$htmltooltip .= $langs->trans($module->error).'<br>';
+									}
+								}
+
+								print '<td class="center">';
+								print $form->textwithpicto('', $htmltooltip, 1, 0);
+								print '</td>';
+
+								print "</tr>\n";
+							}
+						}
+					}
+					closedir($handle);
+				}
+			}
+		}
+		print "</table><br>\n";
+	}
+
+	if ($myTmpObjectArray['includedocgeneration']) {
+		/*
+		 * Document templates generators
+		 */
+		$setupnotempty++;
+		$type = strtolower($myTmpObjectKey);
+
+		print load_fiche_titre($langs->trans("DocumentModules", $myTmpObjectKey), '', '');
+
+		// Load array def with activated templates
+		$def = array();
+		$sql = "SELECT nom";
+		$sql .= " FROM ".MAIN_DB_PREFIX."document_model";
+		$sql .= " WHERE type = '".$db->escape($type)."'";
+		$sql .= " AND entity = ".$conf->entity;
+		$resql = $db->query($sql);
+		if ($resql) {
+			$i = 0;
+			$num_rows = $db->num_rows($resql);
+			while ($i < $num_rows) {
+				$array = $db->fetch_array($resql);
+				array_push($def, $array[0]);
+				$i++;
+			}
+		} else {
+			dol_print_error($db);
+		}
+
+		print "<table class=\"noborder\" width=\"100%\">\n";
+		print "<tr class=\"liste_titre\">\n";
+		print '<td>'.$langs->trans("Name").'</td>';
+		print '<td>'.$langs->trans("Description").'</td>';
+		print '<td class="center" width="60">'.$langs->trans("Status")."</td>\n";
+		print '<td class="center" width="60">'.$langs->trans("Default")."</td>\n";
+		print '<td class="center" width="38">'.$langs->trans("ShortInfo").'</td>';
+		print '<td class="center" width="38">'.$langs->trans("Preview").'</td>';
+		print "</tr>\n";
+
+		clearstatcache();
+
+		foreach ($dirmodels as $reldir) {
+			foreach (array('', '/doc') as $valdir) {
+				$realpath = $reldir."core/modules/".$moduledir.$valdir;
+				$dir = dol_buildpath($realpath);
+
+				if (is_dir($dir)) {
+					$handle = opendir($dir);
+					if (is_resource($handle)) {
+						while (($file = readdir($handle)) !== false) {
+							$filelist[] = $file;
+						}
+						closedir($handle);
+						arsort($filelist);
+
+						foreach ($filelist as $file) {
+							if (preg_match('/\.modules\.php$/i', $file) && preg_match('/^(pdf_|doc_)/', $file)) {
+								if (file_exists($dir.'/'.$file)) {
+									$name = substr($file, 4, dol_strlen($file) - 16);
+									$classname = substr($file, 0, dol_strlen($file) - 12);
+
+									require_once $dir.'/'.$file;
+									$module = new $classname($db);
+
+									$modulequalified = 1;
+									if ($module->version == 'development' && $conf->global->MAIN_FEATURES_LEVEL < 2) $modulequalified = 0;
+									if ($module->version == 'experimental' && $conf->global->MAIN_FEATURES_LEVEL < 1) $modulequalified = 0;
+
+									if ($modulequalified) {
+										print '<tr class="oddeven"><td width="100">';
+										print (empty($module->name) ? $name : $module->name);
+										print "</td><td>\n";
+										if (method_exists($module, 'info')) print $module->info($langs);
+										else print $module->description;
+										print '</td>';
+
+										// Active
+										if (in_array($name, $def)) {
+											print '<td class="center">'."\n";
+											print '<a href="'.$_SERVER["PHP_SELF"].'?action=del&amp;token='.newToken().'&amp;value='.$name.'">';
+											print img_picto($langs->trans("Enabled"), 'switch_on');
+											print '</a>';
+											print '</td>';
+										} else {
+											print '<td class="center">'."\n";
+											print '<a href="'.$_SERVER["PHP_SELF"].'?action=set&amp;token='.newToken().'&amp;value='.$name.'&amp;scan_dir='.urlencode($module->scandir).'&amp;label='.urlencode($module->name).'">'.img_picto($langs->trans("Disabled"), 'switch_off').'</a>';
+											print "</td>";
+										}
+
+										// Default
+										print '<td class="center">';
+										$constforvar = 'BB2A_'.strtoupper($myTmpObjectKey).'_ADDON';
+										if ($conf->global->$constforvar == $name) {
+											//print img_picto($langs->trans("Default"), 'on');
+											// Even if choice is the default value, we allow to disable it. Replace this with previous line if you need to disable unset
+											print '<a href="'.$_SERVER["PHP_SELF"].'?action=unsetdoc&amp;token='.newToken().'&amp;object='.urlencode(strtolower($myTmpObjectKey)).'&amp;value='.$name.'&amp;scan_dir='.$module->scandir.'&amp;label='.urlencode($module->name).'&amp;type='.urlencode($type).'" alt="'.$langs->trans("Disable").'">'.img_picto($langs->trans("Enabled"), 'on').'</a>';
+										} else {
+											print '<a href="'.$_SERVER["PHP_SELF"].'?action=setdoc&amp;token='.newToken().'&amp;object='.urlencode(strtolower($myTmpObjectKey)).'&amp;value='.$name.'&amp;scan_dir='.urlencode($module->scandir).'&amp;label='.urlencode($module->name).'" alt="'.$langs->trans("Default").'">'.img_picto($langs->trans("Disabled"), 'off').'</a>';
+										}
+										print '</td>';
+
+										// Info
+										$htmltooltip = ''.$langs->trans("Name").': '.$module->name;
+										$htmltooltip .= '<br>'.$langs->trans("Type").': '.($module->type ? $module->type : $langs->trans("Unknown"));
+										if ($module->type == 'pdf') {
+											$htmltooltip .= '<br>'.$langs->trans("Width").'/'.$langs->trans("Height").': '.$module->page_largeur.'/'.$module->page_hauteur;
+										}
+										$htmltooltip .= '<br>'.$langs->trans("Path").': '.preg_replace('/^\//', '', $realpath).'/'.$file;
+
+										$htmltooltip .= '<br><br><u>'.$langs->trans("FeaturesSupported").':</u>';
+										$htmltooltip .= '<br>'.$langs->trans("Logo").': '.yn($module->option_logo, 1, 1);
+										$htmltooltip .= '<br>'.$langs->trans("MultiLanguage").': '.yn($module->option_multilang, 1, 1);
+
+										print '<td class="center">';
+										print $form->textwithpicto('', $htmltooltip, 1, 0);
+										print '</td>';
+
+										// Preview
+										print '<td class="center">';
+										if ($module->type == 'pdf') {
+											print '<a href="'.$_SERVER["PHP_SELF"].'?action=specimen&module='.$name.'&object='.$myTmpObjectKey.'">'.img_object($langs->trans("Preview"), 'pdf').'</a>';
+										} else {
+											print img_object($langs->trans("PreviewNotAvailable"), 'generic');
+										}
+										print '</td>';
+
+										print "</tr>\n";
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+
+		print '</table>';
+	}
+}
+
+if (empty($setupnotempty)) {
+	print '<br>'.$langs->trans("NothingToSetup");
+}
+
+// Page end
+print dol_get_fiche_end();
+
+llxFooter();
+$db->close();

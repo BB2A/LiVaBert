@@ -1,0 +1,119 @@
+/**
+ * Numeric Keypad Styles for WorkingHourManagement
+ */
+
+.numpad-container {
+    max-width: 320px;
+    margin: 40px auto;
+    padding: 20px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    font-family: Arial, sans-serif;
+}
+
+.numpad-display {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    font-size: 24px;
+    text-align: right;
+    border: 2px solid #ced4da;
+    border-radius: 4px;
+    background: #fff;
+    box-sizing: border-box;
+}
+
+.numpad-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+.numpad-btn {
+    padding: 15px 0;
+    font-size: 18px;
+    font-weight: bold;
+    border: none;
+    border-radius: 4px;
+    background: #007bff;
+    color: #fff;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.numpad-btn:hover {
+    background: #0056b3;
+}
+
+.numpad-btn:active {
+    background: #004085;
+}
+
+.numpad-btn-action {
+    background: #6c757d;
+}
+
+.numpad-btn-action:hover {
+    background: #5a6268;
+}
+
+.numpad-btn-enter {
+    background: #28a745;
+    grid-row: span 2;
+    height: auto;
+}
+
+.numpad-btn-enter:hover {
+    background: #218838;
+}
+
+.numpad-btn-zero {
+    grid-column: span 2;
+}
+
+.password-container {
+    position: relative;
+    margin-bottom: 15px;
+    display: inline-block;
+    width: 100%;
+}
+
+.password-container {
+    position: relative;
+    margin-bottom: 15px;
+    display: inline-block;
+    width: 100%;
+}
+
+.password-lock-icon {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    top: -28px;
+    font-size: 20px;
+    color: #6c757d;
+    z-index: 1;
+}
+
+.password-toggle-icon {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    font-size: 16px;
+    color: #6c757d;
+    z-index: 1;
+}
+
+.password-toggle-icon:hover {
+    color: #007bff;
+}
+
+/* Le style Dolibarr .input-icon-password ajoute déjà padding-right: 28px */
+.numpad-display.input-icon-password,
+.numpad-display.input-icon-user {
+    width: 100%;
+    padding-right: 32px !important; /* Espace pour l'icône toggle */
+}
