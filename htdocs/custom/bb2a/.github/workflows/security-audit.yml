@@ -1,0 +1,13 @@
+# Security audit workflow disabled: it requires a Mistral API key, unavailable on the current plan.
+# Re-enable by restoring the push trigger and setting the MISTRAL_API_KEY secret.
+name: Security audit (disabled)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  audit:
+    if: ${{ false }}
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Disabled"
